@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LifeOS — Personal Progress Dashboard</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -25,23 +24,17 @@
             }
         }
     </script>
-    <!-- Google Font: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Custom dark theme aesthetics & animations */
         body {
             background-color: #0b0c0a;
             color: #f3f4f6;
             font-family: 'Inter', system-ui, sans-serif;
             overflow-x: hidden;
         }
-        .glow-lime {
-            box-shadow: 0 0 24px rgba(163, 255, 18, 0.25);
-        }
-        .pulse-glow {
-            animation: pulseGlow 3.2s ease-in-out infinite;
-        }
+        .glow-lime { box-shadow: 0 0 24px rgba(163, 255, 18, 0.25); }
+        .pulse-glow { animation: pulseGlow 3.2s ease-in-out infinite; }
         @keyframes pulseGlow {
             0%, 100% { box-shadow: 0 0 18px rgba(163, 255, 18, 0.18); }
             50% { box-shadow: 0 0 34px rgba(163, 255, 18, 0.36); }
@@ -62,23 +55,8 @@
             from { transform: scaleY(0); opacity: 0.4; }
             to { transform: scaleY(1); opacity: 1; }
         }
-        .bar-hatch {
-            background: repeating-linear-gradient(
-                -45deg,
-                #1a1d19,
-                #1a1d19 4px,
-                #222620 4px,
-                #222620 8px
-            );
-        }
-        .kpi-card {
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-        .kpi-card:hover {
-            transform: translateY(-2px);
-            border-color: rgba(163, 255, 18, 0.35);
-        }
-        /* Subtle custom scrollbar */
+        .kpi-card { transition: transform 0.25s ease, border-color 0.25s ease; }
+        .kpi-card:hover { transform: translateY(-2px); border-color: rgba(163, 255, 18, 0.35); }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0b0c0a; }
         ::-webkit-scrollbar-thumb { background: #262924; border-radius: 999px; }
@@ -89,12 +67,12 @@
     <!-- Sidebar Navigation -->
     <aside class="w-full md:w-20 lg:w-64 bg-bgPanel border-b md:border-b-0 md:border-r border-borderSubtle flex md:flex-col justify-between p-3 md:p-4 shrink-0 z-20">
         <div class="flex md:flex-col items-center md:items-stretch gap-3 md:gap-6 w-full">
-            <!-- Brand Logo / Editable Profile Trigger -->
-            <button onclick="openProfileModal()" title="Edit Profile" class="flex items-center gap-3 px-1.5 py-1 rounded-xl hover:bg-bgCard transition text-left group">
-                <div id="profile-avatar" class="w-9 h-9 rounded-xl bg-limeAccent flex items-center justify-center text-black font-bold text-lg glow-lime shrink-0">
+            <!-- Profile Trigger -->
+            <button type="button" onclick="openProfileModal()" title="Edit Profile" class="flex items-center gap-3 px-1.5 py-1 rounded-xl hover:bg-bgCard transition text-left group">
+                <div id="profile-avatar" class="w-9 h-9 rounded-xl bg-limeAccent flex items-center justify-center text-black font-bold text-lg glow-lime shrink-0 overflow-hidden">
                     L
                 </div>
-                    <div class="hidden lg:block min-w-0">
+                <div class="hidden lg:block min-w-0">
                     <p id="profile-name" class="font-bold text-sm tracking-wide text-white leading-tight truncate group-hover:text-limeAccent transition">LifeOS</p>
                     <p id="profile-role" class="text-[11px] text-textMuted truncate">Personal Dashboard</p>
                 </div>
@@ -102,41 +80,41 @@
 
             <!-- Nav Links -->
             <nav class="flex md:flex-col gap-1.5 overflow-x-auto md:overflow-visible w-full">
-                <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-limeAccent/10 text-limeAccent border border-limeAccent/30 shrink-0">
+                <button type="button" onclick="switchTab('overview')" id="nav-overview" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-limeAccent/10 text-limeAccent border border-limeAccent/30 shrink-0">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
                     <span class="hidden lg:inline">Overview</span>
                 </button>
-                <button onclick="switchTab('study')" id="nav-study" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
+                <button type="button" onclick="switchTab('study')" id="nav-study" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                     <span class="hidden lg:inline">Study</span>
                 </button>
-                <button onclick="switchTab('finance')" id="nav-finance" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
+                <button type="button" onclick="switchTab('finance')" id="nav-finance" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                     <span class="hidden lg:inline">Finance (RM)</span>
                 </button>
-                <button onclick="switchTab('skills')" id="nav-skills" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
+                <button type="button" onclick="switchTab('skills')" id="nav-skills" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                     <span class="hidden lg:inline">Skills</span>
                 </button>
-                <button onclick="switchTab('tasks')" id="nav-tasks" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
+                <button type="button" onclick="switchTab('tasks')" id="nav-tasks" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                     <span class="hidden lg:inline">Tasks</span>
                 </button>
-                <button onclick="switchTab('ailab')" id="nav-ailab" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
+                <button type="button" onclick="switchTab('ailab')" id="nav-ailab" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg>
                     <span class="hidden lg:inline">AI Lab</span>
                 </button>
             </nav>
         </div>
 
-        <!-- Reset/Save Indicator -->
+        <!-- Backup / Save Indicator -->
         <div class="hidden md:flex flex-col gap-2 pt-4 border-t border-borderSubtle">
             <div class="flex items-center gap-2 px-2 text-xs text-textMuted">
                 <span class="w-2 h-2 rounded-full bg-limeAccent"></span>
                 <span class="hidden lg:inline">Auto-saved locally</span>
             </div>
             <div class="hidden lg:flex items-center gap-1.5 px-2 pt-1">
-                <button onclick="exportData()" class="flex-1 text-[11px] font-medium px-2 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-textMuted hover:text-white hover:border-limeAccent/40 transition">Export</button>
+                <button type="button" onclick="exportData()" class="flex-1 text-[11px] font-medium px-2 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-textMuted hover:text-white hover:border-limeAccent/40 transition">Export</button>
                 <label class="flex-1 text-center text-[11px] font-medium px-2 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-textMuted hover:text-white hover:border-limeAccent/40 transition cursor-pointer">
                     Import
                     <input type="file" accept="application/json" onchange="importData(event)" class="hidden">
@@ -145,10 +123,9 @@
         </div>
     </aside>
 
-    <!-- Main Content Area -->
+    <!-- Main Content -->
     <main class="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto">
-
-        <!-- Toast Message Box -->
+        <!-- Toast -->
         <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-bgCard border border-limeAccent/40 text-white px-4 py-3 rounded-xl shadow-xl text-sm flex items-center gap-2.5">
             <span class="w-2 h-2 rounded-full bg-limeAccent"></span>
             <span id="toast-text">Saved!</span>
@@ -159,7 +136,7 @@
             <div class="bg-bgCard border border-borderSubtle rounded-2xl p-6 w-full max-w-md shadow-2xl">
                 <div class="flex items-center justify-between mb-5">
                     <h2 class="text-lg font-bold text-white">Edit Profile</h2>
-                    <button onclick="closeProfileModal()" class="text-textMuted hover:text-white text-xl leading-none">&times;</button>
+                    <button type="button" onclick="closeProfileModal()" class="text-textMuted hover:text-white text-xl leading-none">&times;</button>
                 </div>
                 <form onsubmit="saveProfile(event)" class="flex flex-col gap-4">
                     <div>
@@ -188,7 +165,7 @@
                                 <button type="button" onclick="clearProfileMedia()" class="px-3 py-2 rounded-xl text-xs font-medium bg-bgPanel border border-borderSubtle text-red-400 hover:border-red-400/50 transition">Remove</button>
                             </div>
                         </div>
-                        <p id="profile-media-hint" class="text-[11px] text-textMuted mt-1.5">Supports PNG, JPG, GIF, MP4, WebM. No duration limit (large files may exceed browser storage).</p>
+                        <p class="text-[11px] text-textMuted mt-1.5">Supports PNG, JPG, GIF, MP4, WebM. No duration limit (large files may exceed browser storage).</p>
                     </div>
                     <div class="flex items-center justify-end gap-2 mt-2">
                         <button type="button" onclick="closeProfileModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-bgPanel border border-borderSubtle text-textMuted hover:text-white transition">Cancel</button>
@@ -200,7 +177,6 @@
 
         <!-- ================= OVERVIEW VIEW ================= -->
         <section id="view-overview" class="flex flex-col gap-6">
-            <!-- Header -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 fade-up">
                 <div>
                     <h1 class="text-2xl font-bold text-white tracking-tight">Overview</h1>
@@ -208,9 +184,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="text-xs px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-textMuted">Last 30 Days</span>
-                    <button onclick="switchTab('tasks')" class="text-xs px-3 py-1.5 rounded-lg bg-limeAccent text-black font-semibold hover:bg-limeDim transition">
-                        + Quick Task
-                    </button>
+                    <button type="button" onclick="switchTab('tasks')" class="text-xs px-3 py-1.5 rounded-lg bg-limeAccent text-black font-semibold hover:bg-limeDim transition">+ Quick Task</button>
                 </div>
             </div>
 
@@ -219,7 +193,7 @@
                 <div class="kpi-card bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between fade-up" style="animation-delay:0.05s">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-semibold tracking-wider text-textMuted uppercase">Study Hours</span>
-                        <button onclick="switchTab('study')" class="w-7 h-7 rounded-full bg-limeAccent text-black flex items-center justify-center font-bold hover:scale-105 transition">+</button>
+                        <button type="button" onclick="switchTab('study')" class="w-7 h-7 rounded-full bg-limeAccent text-black flex items-center justify-center font-bold hover:scale-105 transition">+</button>
                     </div>
                     <div class="mt-4 flex items-baseline gap-2.5">
                         <span id="kpi-study-hours" class="text-3xl font-bold text-white">0h</span>
@@ -230,18 +204,18 @@
                 <div class="kpi-card bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between fade-up" style="animation-delay:0.1s">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-semibold tracking-wider text-textMuted uppercase">Net Balance (RM)</span>
-                        <button onclick="switchTab('finance')" class="w-7 h-7 rounded-full bg-limeAccent text-black flex items-center justify-center font-bold hover:scale-105 transition">+</button>
+                        <button type="button" onclick="switchTab('finance')" class="w-7 h-7 rounded-full bg-limeAccent text-black flex items-center justify-center font-bold hover:scale-105 transition">+</button>
                     </div>
                     <div class="mt-4 flex items-baseline gap-2.5">
                         <span id="kpi-balance" class="text-3xl font-bold text-white">RM 0</span>
-                        <span id="kpi-savings-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-limeAccent/15 text-limeAccent">MYR</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-limeAccent/15 text-limeAccent">MYR</span>
                     </div>
                 </div>
 
                 <div class="kpi-card bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between fade-up" style="animation-delay:0.15s">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-semibold tracking-wider text-textMuted uppercase">Avg Skill Level</span>
-                        <button onclick="switchTab('skills')" class="w-7 h-7 rounded-full bg-limeAccent text-black flex items-center justify-center font-bold hover:scale-105 transition">+</button>
+                        <button type="button" onclick="switchTab('skills')" class="w-7 h-7 rounded-full bg-limeAccent text-black flex items-center justify-center font-bold hover:scale-105 transition">+</button>
                     </div>
                     <div class="mt-4 flex items-baseline gap-2.5">
                         <span id="kpi-skills-avg" class="text-3xl font-bold text-white">0%</span>
@@ -252,7 +226,7 @@
                 <div class="kpi-card bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between fade-up" style="animation-delay:0.2s">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-semibold tracking-wider text-textMuted uppercase">Tasks Completed</span>
-                        <button onclick="switchTab('tasks')" class="w-7 h-7 rounded-full bg-limeAccent text-black flex items-center justify-center font-bold hover:scale-105 transition">+</button>
+                        <button type="button" onclick="switchTab('tasks')" class="w-7 h-7 rounded-full bg-limeAccent text-black flex items-center justify-center font-bold hover:scale-105 transition">+</button>
                     </div>
                     <div class="mt-4 flex items-baseline gap-2.5">
                         <span id="kpi-tasks-done" class="text-3xl font-bold text-white">0/0</span>
@@ -261,42 +235,37 @@
                 </div>
             </div>
 
-            <!-- Middle Grid: Skills Ledger + Bar Chart -->
+            <!-- Middle Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <!-- Signal Ledger (Skills) -->
                 <div class="lg:col-span-4 bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col fade-up" style="animation-delay:0.25s">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-sm font-semibold text-white">Skills Ledger</h2>
-                        <button onclick="switchTab('skills')" class="text-xs px-2 py-1 rounded-md bg-bgPanel border border-borderSubtle text-textMuted hover:text-white transition">Manage</button>
+                        <button type="button" onclick="switchTab('skills')" class="text-xs px-2 py-1 rounded-md bg-bgPanel border border-borderSubtle text-textMuted hover:text-white transition">Manage</button>
                     </div>
                     <div id="overview-skills-list" class="flex flex-col gap-3 flex-1"></div>
                 </div>
 
-                <!-- Bar Chart -->
                 <div class="lg:col-span-8 bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col fade-up" style="animation-delay:0.3s">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                         <div>
-                            <h2 id="chart-title" class="text-lg font-bold text-white">Monthly Progress</h2>
+                            <h2 id="chart-title" class="text-lg font-bold text-white">Finance Overview (RM)</h2>
                             <p class="text-xs text-textMuted">Switch category to compare trends</p>
                         </div>
                         <div class="flex items-center gap-1 bg-bgPanel p-1 rounded-xl border border-borderSubtle">
-                            <button onclick="setChartCategory('finance')" id="chart-btn-finance" class="chart-tab px-3 py-1 rounded-lg text-xs font-semibold bg-limeAccent text-black transition">Finance</button>
-                            <button onclick="setChartCategory('study')" id="chart-btn-study" class="chart-tab px-3 py-1 rounded-lg text-xs font-medium text-textMuted hover:text-white transition">Study</button>
-                            <button onclick="setChartCategory('skills')" id="chart-btn-skills" class="chart-tab px-3 py-1 rounded-lg text-xs font-medium text-textMuted hover:text-white transition">Skills</button>
+                            <button type="button" onclick="setChartCategory('finance')" id="chart-btn-finance" class="chart-tab px-3 py-1 rounded-lg text-xs font-semibold bg-limeAccent text-black transition">Finance</button>
+                            <button type="button" onclick="setChartCategory('study')" id="chart-btn-study" class="chart-tab px-3 py-1 rounded-lg text-xs font-medium text-textMuted hover:text-white transition">Study</button>
+                            <button type="button" onclick="setChartCategory('skills')" id="chart-btn-skills" class="chart-tab px-3 py-1 rounded-lg text-xs font-medium text-textMuted hover:text-white transition">Skills</button>
                         </div>
                     </div>
                     <div id="bar-chart-container" class="flex items-end justify-between gap-2 sm:gap-3 h-52 pt-4"></div>
                 </div>
             </div>
 
-            <!-- Bottom Grid: Insights Card + Heatmap -->
+            <!-- Bottom Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <!-- Neon Lime Insights Card -->
                 <div class="lg:col-span-4 bg-limeAccent text-black rounded-2xl p-5 flex flex-col justify-between pulse-glow fade-up" style="animation-delay:0.35s">
                     <div>
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-black text-limeAccent mb-4">
-                            Insights
-                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-black text-limeAccent mb-4">Insights</span>
                         <p id="insight-text" class="text-lg font-bold leading-snug">
                             Keep logging your daily study, RM expenses, and skills to unlock personalized focus insights.
                         </p>
@@ -309,7 +278,6 @@
                     </div>
                 </div>
 
-                <!-- Weekday Activity Heatmap -->
                 <div class="lg:col-span-8 bg-bgCard border border-borderSubtle rounded-2xl p-5 fade-up" style="animation-delay:0.4s">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-sm font-semibold text-white">Study Consistency Heatmap</h2>
@@ -363,7 +331,7 @@
         <section id="view-skills" class="hidden flex-col gap-6">
             <div>
                 <h1 class="text-2xl font-bold text-white">Skills Mastery</h1>
-                <p class="text-sm text-textMuted">Monitor and update your skill progress levels (0–100%).</p>
+                <p class="text-sm text-textMuted">Monitor and level up your skills (0–100%).</p>
             </div>
             <form onsubmit="addSkillEntry(event)" class="bg-bgCard border border-borderSubtle rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <input id="skill-name" required type="text" placeholder="Skill name (e.g. Python)" class="sm:col-span-2 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
@@ -377,26 +345,55 @@
         <section id="view-tasks" class="hidden flex-col gap-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-2xl font-bold text-white">Tasks</h1>
-                    <p class="text-sm text-textMuted">Organize your Assignment, Daily, and Life tasks.</p>
+                    <h1 class="text-2xl font-bold text-white">Tasks &amp; Calendar</h1>
+                    <p class="text-sm text-textMuted">Organize your Assignment, Daily, and Life tasks with due dates.</p>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
-                    <button onclick="setTaskFilter('all')" id="filter-all" class="task-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-limeAccent text-black">All</button>
-                    <button onclick="setTaskFilter('assignment')" id="filter-assignment" class="task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white">Assignment</button>
-                    <button onclick="setTaskFilter('daily')" id="filter-daily" class="task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white">Daily</button>
-                    <button onclick="setTaskFilter('life')" id="filter-life" class="task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white">Life</button>
+                    <button type="button" onclick="setTaskFilter('all')" id="filter-all" class="task-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-limeAccent text-black">All</button>
+                    <button type="button" onclick="setTaskFilter('assignment')" id="filter-assignment" class="task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white">Assignment</button>
+                    <button type="button" onclick="setTaskFilter('daily')" id="filter-daily" class="task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white">Daily</button>
+                    <button type="button" onclick="setTaskFilter('life')" id="filter-life" class="task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white">Life</button>
                 </div>
             </div>
 
-            <form onsubmit="addTaskEntry(event)" class="bg-bgCard border border-borderSubtle rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-4 gap-3">
-                <input id="task-title" required type="text" placeholder="Task title..." class="sm:col-span-2 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                <select id="task-category" class="bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
+            <!-- Interactive Alert Calendar -->
+            <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 id="calendar-month-label" class="text-base font-bold text-white">December 2026</h2>
+                        <p id="calendar-alert-summary" class="text-xs text-textMuted mt-0.5">Click any date to filter tasks due that day</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-lg bg-bgPanel border border-borderSubtle text-textMuted hover:text-white hover:border-limeAccent/40 transition">&lt;</button>
+                        <button type="button" onclick="goToCalendarToday()" class="px-2.5 h-8 rounded-lg bg-bgPanel border border-borderSubtle text-xs font-medium text-limeAccent hover:border-limeAccent/40 transition">Today</button>
+                        <button type="button" onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-lg bg-bgPanel border border-borderSubtle text-textMuted hover:text-white hover:border-limeAccent/40 transition">&gt;</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-textMuted uppercase">
+                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-borderSubtle text-[11px] text-textMuted">
+                    <div class="flex items-center gap-3">
+                        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-400"></span> Overdue</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-limeAccent"></span> Upcoming / Due</span>
+                    </div>
+                    <button type="button" id="clear-date-filter-btn" onclick="selectCalendarDate('')" class="hidden text-limeAccent hover:underline font-medium">Clear Date Filter</button>
+                </div>
+            </div>
+
+            <!-- Add Task Form (with Due Date) -->
+            <form onsubmit="addTaskEntry(event)" class="bg-bgCard border border-borderSubtle rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <input id="task-title" required type="text" placeholder="Task title..." class="sm:col-span-5 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
+                <select id="task-category" class="sm:col-span-2 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
                     <option value="assignment">Assignment</option>
                     <option value="daily">Daily</option>
                     <option value="life">Life</option>
                 </select>
-                <button type="submit" class="bg-limeAccent text-black font-semibold rounded-xl px-4 py-2.5 text-sm hover:bg-limeDim transition">Add Task</button>
+                <input id="task-due" type="date" class="sm:col-span-3 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
+                <button type="submit" class="sm:col-span-2 bg-limeAccent text-black font-semibold rounded-xl px-4 py-2.5 text-sm hover:bg-limeDim transition">Add Task</button>
             </form>
+
             <div id="tasks-list" class="flex flex-col gap-3"></div>
         </section>
 
@@ -404,19 +401,15 @@
         <section id="view-ailab" class="hidden flex-col gap-6">
             <div>
                 <h1 class="text-2xl font-bold text-white">AI Lab — Learn From Zero</h1>
-                <p class="text-sm text-textMuted">Start with plain-English basics, then practice with the 6-step blueprint & live neuron lab.</p>
+                <p class="text-sm text-textMuted">Start with plain-English basics, then practice with the live neuron lab.</p>
             </div>
 
-            <!-- AI Basics for Complete Beginners -->
+            <!-- AI Basics -->
             <div class="bg-bgCard border border-limeAccent/30 rounded-2xl p-5 flex flex-col gap-5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-limeAccent">Start Here • No Coding Needed</span>
-                        <h2 class="text-xl font-bold text-white mt-0.5">AI Basics for Complete Beginners</h2>
-                    </div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-limeAccent">Start Here • No Coding Needed</span>
+                    <h2 class="text-xl font-bold text-white mt-0.5">AI Basics for Complete Beginners</h2>
                 </div>
-
-                <!-- 1. What is AI? & 2. How it learns -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="bg-bgPanel border border-borderSubtle rounded-xl p-4 flex flex-col gap-2">
                         <h3 class="text-sm font-bold text-white">1. What Is AI, Really?</h3>
@@ -429,294 +422,592 @@
                         <h3 class="text-sm font-bold text-white">2. How Does AI Learn? (The Guessing Game)</h3>
                         <ol class="text-xs text-textMuted leading-relaxed list-decimal list-inside flex flex-col gap-1">
                             <li><strong class="text-white">Guess:</strong> Look at an example and make a random guess.</li>
-                            <li><strong class="text-white">Check mistake (Loss):</strong> See how far off the guess was.</li>
-                            <li><strong class="text-white">Adjust (Training):</strong> Tweak internal number knobs (<strong class="text-limeAccent">weights</strong>) slightly.</li>
-                            <li><strong class="text-white">Repeat:</strong> Do it thousands of times until it gets accurate.</li>
+                            <li><strong class="text-white">Check:</strong> Compare the guess to the right answer (measure the <em>loss</em>).</li>
+                            <li><strong class="text-white">Adjust:</strong> Slightly tweak its internal numbers (<em>weights</em>).</li>
+                            <li><strong class="text-white">Repeat:</strong> Do it thousands of times until it gets super accurate.</li>
                         </ol>
                     </div>
                 </div>
-
-                <!-- 3. 4 Everyday Words -->
-                <div class="flex flex-col gap-2">
-                    <h3 class="text-sm font-bold text-white">3. The 4 Everyday Words You'll Hear</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
-                            <p class="text-xs font-bold text-limeAccent">Dataset</p>
-                            <p class="text-[11px] text-textMuted mt-1 leading-relaxed">The examples you give the AI to study from (photos, text, RM logs).</p>
-                        </div>
-                        <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
-                            <p class="text-xs font-bold text-limeAccent">Model</p>
-                            <p class="text-[11px] text-textMuted mt-1 leading-relaxed">The AI brain itself after it has tuned its number knobs.</p>
-                        </div>
-                        <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
-                            <p class="text-xs font-bold text-limeAccent">Prompt</p>
-                            <p class="text-[11px] text-textMuted mt-1 leading-relaxed">The instruction or question you type into an AI.</p>
-                        </div>
-                        <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
-                            <p class="text-xs font-bold text-limeAccent">Hallucination</p>
-                            <p class="text-[11px] text-textMuted mt-1 leading-relaxed">When an AI confidently guesses something that sounds right but is wrong.</p>
-                        </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
+                        <p class="text-xs font-bold text-limeAccent">Data</p>
+                        <p class="text-[11px] text-textMuted mt-1">The examples AI studies from (text, photos, numbers).</p>
                     </div>
-                </div>
-
-                <!-- 4. Two Main Types & Next Steps -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-4 flex flex-col gap-2">
-                        <h3 class="text-sm font-bold text-white">4. Two Main Types of AI</h3>
-                        <p class="text-xs text-textMuted leading-relaxed">
-                            <strong class="text-white">Predictive AI:</strong> Looks at past data to predict a number or label (spam filters, predicting exam passes).
-                        </p>
-                        <p class="text-xs text-textMuted leading-relaxed">
-                            <strong class="text-white">Generative AI:</strong> Creates new content—text, images, code, or audio (chatbots, image generators).
-                        </p>
+                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
+                        <p class="text-xs font-bold text-limeAccent">Model / Weights</p>
+                        <p class="text-[11px] text-textMuted mt-1">The AI's brain—just dials it tunes during training.</p>
                     </div>
-                    <div class="bg-limeAccent text-black rounded-xl p-4 flex flex-col gap-2">
-                        <h3 class="text-sm font-bold">5. What To Learn Next (In Order)</h3>
-                        <ol class="text-xs font-medium leading-relaxed list-decimal list-inside flex flex-col gap-1">
-                            <li>Use AI daily—practice clear prompts for studying &amp; notes.</li>
-                            <li>Understand data—good AI starts with clean, organized examples.</li>
-                            <li>Try the Live Neuron Lab &amp; tiny Python code below!</li>
-                        </ol>
+                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
+                        <p class="text-xs font-bold text-limeAccent">Training</p>
+                        <p class="text-[11px] text-textMuted mt-1">The practice loop of guessing, checking, and improving.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- 6-Step Blueprint Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-2">
-                    <span class="text-xs font-mono font-bold text-limeAccent">STEP 01</span>
-                    <h3 class="text-base font-bold text-white">Math Essentials</h3>
-                    <p class="text-xs text-textMuted leading-relaxed">Vectors, dot products, simple derivatives, and probability to understand how models score numbers.</p>
-                </div>
-                <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-2">
-                    <span class="text-xs font-mono font-bold text-limeAccent">STEP 02</span>
-                    <h3 class="text-base font-bold text-white">Data & Prep</h3>
-                    <p class="text-xs text-textMuted leading-relaxed">Collect clean examples, normalize values (0–1), and split into training and testing sets.</p>
-                </div>
-                <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-2">
-                    <span class="text-xs font-mono font-bold text-limeAccent">STEP 03</span>
-                    <h3 class="text-base font-bold text-white">Forward Pass</h3>
-                    <p class="text-xs text-textMuted leading-relaxed">Multiply inputs by weights, add a bias, and pass through an activation like Sigmoid or ReLU.</p>
-                </div>
-                <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-2">
-                    <span class="text-xs font-mono font-bold text-limeAccent">STEP 04</span>
-                    <h3 class="text-base font-bold text-white">Loss Function</h3>
-                    <p class="text-xs text-textMuted leading-relaxed">Measure how wrong the prediction is using Mean Squared Error or Cross-Entropy.</p>
-                </div>
-                <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-2">
-                    <span class="text-xs font-mono font-bold text-limeAccent">STEP 05</span>
-                    <h3 class="text-base font-bold text-white">Backpropagation</h3>
-                    <p class="text-xs text-textMuted leading-relaxed">Use gradient descent to nudge every weight in the direction that reduces the error.</p>
-                </div>
-                <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-2">
-                    <span class="text-xs font-mono font-bold text-limeAccent">STEP 06</span>
-                    <h3 class="text-base font-bold text-white">Deploy Anywhere</h3>
-                    <p class="text-xs text-textMuted leading-relaxed">Test on unseen data, wrap your model in a FastAPI endpoint, and connect it to any app.</p>
-                </div>
-            </div>
-
-            <!-- Interactive Live Neuron Trainer -->
+            <!-- Interactive Live Neuron Lab -->
             <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="text-lg font-bold text-white">Live Single-Neuron Lab</h2>
-                        <p class="text-xs text-textMuted">Predict pass probability from study hours & practice score.</p>
+                        <p class="text-xs text-textMuted">Teach a tiny AI to learn the rule <code class="text-limeAccent">y = 2x + 1</code> from scratch.</p>
                     </div>
-                    <div class="flex gap-2">
-                        <button onclick="aiTrainEpochs(100)" class="px-3.5 py-2 rounded-xl bg-limeAccent text-black text-xs font-semibold hover:bg-limeDim transition">Train 100 Epochs</button>
-                        <button onclick="aiResetNeuron()" class="px-3 py-2 rounded-xl bg-bgPanel border border-borderSubtle text-red-400 text-xs font-semibold hover:border-red-400/50 transition">Reset</button>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-4 flex flex-col gap-2">
-                        <div class="flex justify-between text-xs"><span class="text-textMuted">Study Hours</span><span id="ai-val-h" class="text-limeAccent font-mono font-semibold">4.0h</span></div>
-                        <input id="ai-slider-h" type="range" min="0" max="10" step="0.5" value="4" oninput="aiUpdateLab()" class="accent-[#a3ff12]">
-                        <div class="flex justify-between text-xs mt-1"><span class="text-textMuted">Practice Score</span><span id="ai-val-s" class="text-limeAccent font-mono font-semibold">60%</span></div>
-                        <input id="ai-slider-s" type="range" min="0" max="100" step="5" value="60" oninput="aiUpdateLab()" class="accent-[#a3ff12]">
-                    </div>
-                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-4 grid grid-cols-2 gap-2 text-center">
-                        <div><p class="text-[10px] text-textMuted uppercase">Epochs</p><p id="ai-epochs" class="font-mono text-sm font-bold text-limeAccent">0</p></div>
-                        <div><p class="text-[10px] text-textMuted uppercase">Loss</p><p id="ai-loss" class="font-mono text-sm font-bold text-white">0.000</p></div>
-                        <div><p class="text-[10px] text-textMuted uppercase">Weight w₁</p><p id="ai-w1" class="font-mono text-xs text-gray-200">0.20</p></div>
-                        <div><p class="text-[10px] text-textMuted uppercase">Weight w₂</p><p id="ai-w2" class="font-mono text-xs text-gray-200">0.10</p></div>
-                    </div>
-                    <div class="bg-limeAccent text-black rounded-xl p-4 text-center glow-lime">
-                        <p class="text-[11px] font-bold uppercase opacity-75">Prediction</p>
-                        <p id="ai-pred-pct" class="text-3xl font-extrabold font-mono mt-0.5">0%</p>
-                        <p id="ai-pred-lbl" class="text-xs font-bold mt-0.5">Needs More Study</p>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="trainNeuron(20)" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-limeAccent text-black hover:bg-limeDim transition">Train +20 Steps</button>
+                        <button type="button" onclick="resetNeuron()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-bgPanel border border-borderSubtle text-textMuted hover:text-white transition">Reset</button>
                     </div>
                 </div>
-            </div>
-
-            <!-- Copyable Python Code -->
-            <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-3">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-bold text-white">Minimal Python AI (<span class="font-mono text-limeAccent">mini_ai.py</span>)</h2>
-                    <button onclick="copyAiCode()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-bgPanel border border-borderSubtle text-limeAccent hover:border-limeAccent/50 transition">Copy Code</button>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
+                        <p class="text-[11px] text-textMuted uppercase">Steps Trained</p>
+                        <p id="ai-steps" class="text-xl font-bold text-white mt-1">0</p>
+                    </div>
+                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
+                        <p class="text-[11px] text-textMuted uppercase">Weight (goal: 2.00)</p>
+                        <p id="ai-weight" class="text-xl font-bold text-limeAccent mt-1">0.10</p>
+                    </div>
+                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
+                        <p class="text-[11px] text-textMuted uppercase">Bias (goal: 1.00)</p>
+                        <p id="ai-bias" class="text-xl font-bold text-limeAccent mt-1">0.00</p>
+                    </div>
+                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
+                        <p class="text-[11px] text-textMuted uppercase">Error (Loss)</p>
+                        <p id="ai-loss" class="text-xl font-bold text-white mt-1">—</p>
+                    </div>
                 </div>
-                <pre id="ai-code-block" class="bg-[#0e100d] border border-borderSubtle rounded-xl p-4 text-xs font-mono text-gray-200 overflow-x-auto leading-relaxed"><code>import numpy as np
-
-def sigmoid(z): return 1 / (1 + np.exp(-z))
-
-X = np.array([[1, 0.2], [2, 0.4], [4, 0.5], [6, 0.8], [8, 0.9]])
-y = np.array([[0], [0], [1], [1], [1]])
-
-w, b, lr = np.random.randn(2, 1), np.zeros((1, 1)), 0.2
-for _ in range(2000):
-    p = sigmoid(np.dot(X, w) + b)
-    g = (p - y) * p * (1 - p)
-    w -= lr * np.dot(X.T, g)
-    b -= lr * np.sum(g, axis=0, keepdims=True)
-
-print("Pass probability:", sigmoid(np.dot([[5, 0.7]], w) + b)[0][0])</code></pre>
             </div>
         </section>
-
     </main>
 
     <script>
-        const STORAGE_KEY = 'lifeos_dashboard_state_v1';
+        const STORAGE_KEY = 'lifeos_dashboard_v1';
 
         const defaultState = {
-            profile: {
-                name: 'LifeOS',
-                role: 'Personal Dashboard',
-                avatar: 'L',
-                media: null,
-                mediaType: null
-            },
+            profile: { name: 'LifeOS', role: 'Personal Dashboard', avatar: 'L', media: '', mediaType: '' },
             study: [
-                { id: 1, subject: 'Data Structures', hours: 3.5, date: '2026-12-30' },
-                { id: 2, subject: 'Web Development', hours: 2.0, date: '2026-12-29' }
+                { id: 1, subject: 'Math & Logic', hours: 2.5 },
+                { id: 2, subject: 'AI Fundamentals', hours: 1.5 }
             ],
             finance: [
-                { id: 1, desc: 'Monthly Allowance', amount: 1200, type: 'income', date: '2026-12-25' },
-                { id: 2, desc: 'Groceries & Food', amount: 245.5, type: 'expense', date: '2026-12-28' }
+                { id: 1, desc: 'Monthly Allowance', amount: 1200, type: 'income' },
+                { id: 2, desc: 'Food & Transport', amount: 320, type: 'expense' }
             ],
             skills: [
-                { id: 1, name: 'JavaScript', level: 78 },
-                { id: 2, name: 'UI/UX Design', level: 64 },
-                { id: 3, name: 'Python', level: 55 }
+                { id: 1, name: 'HTML & CSS', level: 45 },
+                { id: 2, name: 'JavaScript', level: 30 },
+                { id: 3, name: 'AI Basics', level: 20 }
             ],
             tasks: [
-                { id: 1, title: 'Submit Calculus Assignment', category: 'assignment', done: false },
-                { id: 2, title: 'Read 20 pages', category: 'daily', done: true },
-                { id: 3, title: 'Renew gym membership', category: 'life', done: false }
+                { id: 1, title: 'Explore the AI Lab tab', category: 'daily', due: formatDateISO(new Date()), done: false },
+                { id: 2, title: 'Backup dashboard via Export', category: 'life', due: '', done: false }
             ]
         };
 
         let state = loadState();
-        let activeChartCategory = 'finance';
-        let activeTaskFilter = 'all';
+        let activeTab = 'overview';
+        let currentChart = 'finance';
+        let taskFilter = 'all';
+        let tempProfileMedia = '';
+        let tempProfileMediaType = '';
 
-        const chartDataSets = {
-            finance: {
-                title: 'Monthly Net Savings (RM)',
-                labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                values: [45, 62, 85, 58, 70, 90],
-                activeIdx: 5
-            },
-            study: {
-                title: 'Monthly Study Hours',
-                labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                values: [40, 55, 72, 65, 88, 76],
-                activeIdx: 4
-            },
-            skills: {
-                title: 'Skill Growth Index',
-                labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                values: [30, 42, 50, 62, 71, 82],
-                activeIdx: 5
-            }
-        };
+        // Calendar state
+        let calYear = new Date().getFullYear();
+        let calMonth = new Date().getMonth();
+        let selectedCalDate = '';
+
+        // Neuron lab state
+        let neuron = { w: 0.1, b: 0.0, steps: 0 };
+
+        function formatDateISO(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
 
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                return raw ? JSON.parse(raw) : structuredClone(defaultState);
-            } catch {
-                return structuredClone(defaultState);
+                if (!raw) return JSON.parse(JSON.stringify(defaultState));
+                const parsed = JSON.parse(raw);
+                return {
+                    profile: parsed.profile || defaultState.profile,
+                    study: Array.isArray(parsed.study) ? parsed.study : [],
+                    finance: Array.isArray(parsed.finance) ? parsed.finance : [],
+                    skills: Array.isArray(parsed.skills) ? parsed.skills : [],
+                    tasks: Array.isArray(parsed.tasks) ? parsed.tasks : []
+                };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(defaultState));
             }
         }
 
-        function saveState(msg) {
+        function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             } catch (e) {
-                console.error('Save error', e);
+                showToast('Storage full! Try a smaller profile image/video.');
             }
-            if (msg) showToast(msg);
         }
 
-        function showToast(text) {
+        function showToast(msg) {
             const toast = document.getElementById('toast');
-            const toastText = document.getElementById('toast-text');
-            if (!toast || !toastText) return;
-            toastText.textContent = text;
+            document.getElementById('toast-text').textContent = msg;
             toast.classList.remove('hidden');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
         }
 
         function switchTab(tab) {
-            const views = ['overview', 'study', 'finance', 'skills', 'tasks', 'ailab'];
-            views.forEach(v => {
-                const el = document.getElementById(`view-${v}`);
-                const btn = document.getElementById(`nav-${v}`);
-                if (el) {
-                    if (v === tab) {
-                        el.classList.remove('hidden');
-                        el.classList.add('flex');
-                        el.style.animation = 'none';
-                        el.offsetHeight;
-                        el.style.animation = 'fadeUpIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards';
-                    } else {
-                        el.classList.add('hidden');
-                        el.classList.remove('flex');
-                    }
-                }
-                if (btn) {
-                    if (v === tab) {
-                        btn.className = 'nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-limeAccent/10 text-limeAccent border border-limeAccent/30 shrink-0';
-                    } else {
-                        btn.className = 'nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0';
-                    }
-                }
-            });
-            if (tab === 'overview') updateBarChart();
-            if (tab === 'ailab') aiUpdateLab();
-        }
-
-        function setChartCategory(cat) {
-            activeChartCategory = cat;
-            ['finance', 'study', 'skills'].forEach(c => {
-                const btn = document.getElementById(`chart-btn-${c}`);
-                if (!btn) return;
-                if (c === cat) {
-                    btn.className = 'chart-tab px-3 py-1 rounded-lg text-xs font-semibold bg-limeAccent text-black transition';
+            activeTab = tab;
+            ['overview', 'study', 'finance', 'skills', 'tasks', 'ailab'].forEach(t => {
+                const view = document.getElementById('view-' + t);
+                const btn = document.getElementById('nav-' + t);
+                if (t === tab) {
+                    view.classList.remove('hidden');
+                    view.classList.add('flex');
+                    btn.className = 'nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-limeAccent/10 text-limeAccent border border-limeAccent/30 shrink-0';
                 } else {
-                    btn.className = 'chart-tab px-3 py-1 rounded-lg text-xs font-medium text-textMuted hover:text-white transition';
+                    view.classList.add('hidden');
+                    view.classList.remove('flex');
+                    btn.className = 'nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0';
                 }
             });
-            updateBarChart();
+            renderAll();
         }
 
-        function updateBarChart() {
-            const container = document.getElementById('bar-chart-container');
-            const title = document.getElementById('chart-title');
-            if (!container || !title) return;
-            const data = chartDataSets[activeChartCategory];
-            title.textContent = data.title;
-            container.innerHTML = data.labels.map((label, i) => {
-                const isActive = i === data.activeIdx;
-                const heightPct = data.values[i];
-                const delay = (i * 0.06).toFixed(2);
+        // ---- PROFILE ----
+        function renderProfile() {
+            const p = state.profile;
+            document.getElementById('profile-name').textContent = p.name || 'LifeOS';
+            document.getElementById('profile-role').textContent = p.role || 'Personal Dashboard';
+            const avatarEl = document.getElementById('profile-avatar');
+            if (p.media && p.mediaType === 'video') {
+                avatarEl.innerHTML = `<video src="${p.media}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
+            } else if (p.media && p.mediaType === 'image') {
+                avatarEl.innerHTML = `<img src="${p.media}" alt="Avatar" class="w-full h-full object-cover">`;
+            } else {
+                avatarEl.textContent = (p.avatar || 'L').toUpperCase();
+            }
+        }
+
+        function openProfileModal() {
+            document.getElementById('input-profile-name').value = state.profile.name || '';
+            document.getElementById('input-profile-role').value = state.profile.role || '';
+            document.getElementById('input-profile-avatar').value = state.profile.avatar || 'L';
+            tempProfileMedia = state.profile.media || '';
+            tempProfileMediaType = state.profile.mediaType || '';
+            updateMediaPreview();
+            const modal = document.getElementById('profile-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profile-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleProfileMediaUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                tempProfileMedia = e.target.result;
+                tempProfileMediaType = file.type.startsWith('video/') ? 'video' : 'image';
+                updateMediaPreview();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearProfileMedia() {
+            tempProfileMedia = '';
+            tempProfileMediaType = '';
+            document.getElementById('input-profile-media').value = '';
+            updateMediaPreview();
+        }
+
+        function updateMediaPreview() {
+            const box = document.getElementById('profile-media-preview');
+            if (tempProfileMedia && tempProfileMediaType === 'video') {
+                box.innerHTML = `<video src="${tempProfileMedia}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
+            } else if (tempProfileMedia && tempProfileMediaType === 'image') {
+                box.innerHTML = `<img src="${tempProfileMedia}" class="w-full h-full object-cover">`;
+            } else {
+                box.textContent = 'None';
+            }
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            state.profile = {
+                name: document.getElementById('input-profile-name').value.trim(),
+                role: document.getElementById('input-profile-role').value.trim(),
+                avatar: document.getElementById('input-profile-avatar').value.trim().toUpperCase() || 'L',
+                media: tempProfileMedia,
+                mediaType: tempProfileMediaType
+            };
+            saveState();
+            renderProfile();
+            closeProfileModal();
+            showToast('Profile saved!');
+        }
+
+        // ---- STUDY ----
+        function addStudyEntry(e) {
+            e.preventDefault();
+            const subject = document.getElementById('study-subject').value.trim();
+            const hours = parseFloat(document.getElementById('study-hours').value);
+            if (!subject || isNaN(hours)) return;
+            state.study.unshift({ id: Date.now(), subject, hours });
+            document.getElementById('study-subject').value = '';
+            document.getElementById('study-hours').value = '';
+            saveState();
+            renderAll();
+            showToast('Study session added!');
+        }
+
+        function deleteStudyEntry(id) {
+            state.study = state.study.filter(s => s.id !== id);
+            saveState();
+            renderAll();
+        }
+
+        function renderStudy() {
+            const list = document.getElementById('study-list');
+            if (!state.study.length) {
+                list.innerHTML = '<p class="text-sm text-textMuted">No study sessions yet. Add one above!</p>';
+                return;
+            }
+            list.innerHTML = state.study.map(s => `
+                <div class="bg-bgCard border border-borderSubtle rounded-xl px-4 py-3 flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-white">${escapeHtml(s.subject)}</p>
+                        <p class="text-xs text-limeAccent">${s.hours} hours</p>
+                    </div>
+                    <button type="button" onclick="deleteStudyEntry(${s.id})" class="text-xs text-textMuted hover:text-red-400 transition">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        // ---- FINANCE (RM) ----
+        function addFinanceEntry(e) {
+            e.preventDefault();
+            const desc = document.getElementById('finance-desc').value.trim();
+            const amount = parseFloat(document.getElementById('finance-amount').value);
+            const type = document.getElementById('finance-type').value;
+            if (!desc || isNaN(amount)) return;
+            state.finance.unshift({ id: Date.now(), desc, amount, type });
+            document.getElementById('finance-desc').value = '';
+            document.getElementById('finance-amount').value = '';
+            saveState();
+            renderAll();
+            showToast('Finance entry added!');
+        }
+
+        function deleteFinanceEntry(id) {
+            state.finance = state.finance.filter(f => f.id !== id);
+            saveState();
+            renderAll();
+        }
+
+        function renderFinance() {
+            const list = document.getElementById('finance-list');
+            if (!state.finance.length) {
+                list.innerHTML = '<p class="text-sm text-textMuted">No finance entries yet. Add one above!</p>';
+                return;
+            }
+            list.innerHTML = state.finance.map(f => `
+                <div class="bg-bgCard border border-borderSubtle rounded-xl px-4 py-3 flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-white">${escapeHtml(f.desc)}</p>
+                        <p class="text-xs ${f.type === 'income' ? 'text-limeAccent' : 'text-red-400'}">
+                            ${f.type === 'income' ? '+' : '-'} RM ${Number(f.amount).toFixed(2)}
+                        </p>
+                    </div>
+                    <button type="button" onclick="deleteFinanceEntry(${f.id})" class="text-xs text-textMuted hover:text-red-400 transition">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        // ---- SKILLS ----
+        function addSkillEntry(e) {
+            e.preventDefault();
+            const name = document.getElementById('skill-name').value.trim();
+            const level = Math.min(100, Math.max(1, parseInt(document.getElementById('skill-level').value, 10)));
+            if (!name || isNaN(level)) return;
+            state.skills.push({ id: Date.now(), name, level });
+            document.getElementById('skill-name').value = '';
+            document.getElementById('skill-level').value = '';
+            saveState();
+            renderAll();
+            showToast('Skill added!');
+        }
+
+        function levelUpSkill(id) {
+            const skill = state.skills.find(s => s.id === id);
+            if (!skill) return;
+            skill.level = Math.min(100, skill.level + 5);
+            saveState();
+            renderAll();
+            showToast(`${skill.name} leveled up to ${skill.level}%!`);
+        }
+
+        function deleteSkillEntry(id) {
+            state.skills = state.skills.filter(s => s.id !== id);
+            saveState();
+            renderAll();
+        }
+
+        function renderSkills() {
+            const list = document.getElementById('skills-list');
+            const overviewList = document.getElementById('overview-skills-list');
+            if (!state.skills.length) {
+                list.innerHTML = '<p class="text-sm text-textMuted">No skills yet. Add one above!</p>';
+                overviewList.innerHTML = '<p class="text-xs text-textMuted">Add skills in the Skills tab.</p>';
+                return;
+            }
+            list.innerHTML = state.skills.map(s => `
+                <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold text-white">${escapeHtml(s.name)}</span>
+                        <span class="text-xs font-bold text-limeAccent">${s.level}%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-bgPanel overflow-hidden">
+                        <div class="h-full bg-limeAccent rounded-full transition-all" style="width:${s.level}%"></div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="levelUpSkill(${s.id})" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-limeAccent/15 text-limeAccent hover:bg-limeAccent hover:text-black transition">+5% Level Up</button>
+                        <button type="button" onclick="deleteSkillEntry(${s.id})" class="text-xs text-textMuted hover:text-red-400 transition">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+
+            overviewList.innerHTML = state.skills.slice(0, 5).map(s => `
+                <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-white font-medium truncate">${escapeHtml(s.name)}</span>
+                        <span class="text-limeAccent font-semibold">${s.level}%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-bgPanel overflow-hidden">
+                        <div class="h-full bg-limeAccent rounded-full" style="width:${s.level}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ---- TASKS & CALENDAR ----
+        function changeCalendarMonth(delta) {
+            calMonth += delta;
+            if (calMonth < 0) { calMonth = 11; calYear--; }
+            if (calMonth > 11) { calMonth = 0; calYear++; }
+            renderCalendar();
+        }
+
+        function goToCalendarToday() {
+            const now = new Date();
+            calYear = now.getFullYear();
+            calMonth = now.getMonth();
+            selectedCalDate = formatDateISO(now);
+            renderCalendar();
+            renderTasks();
+        }
+
+        function selectCalendarDate(dateStr) {
+            selectedCalDate = selectedCalDate === dateStr ? '' : dateStr;
+            renderCalendar();
+            renderTasks();
+        }
+
+        function renderCalendar() {
+            const label = document.getElementById('calendar-month-label');
+            const grid = document.getElementById('calendar-grid');
+            const summary = document.getElementById('calendar-alert-summary');
+            const clearBtn = document.getElementById('clear-date-filter-btn');
+            if (!label || !grid) return;
+
+            const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+            label.textContent = `${monthNames[calMonth]} ${calYear}`;
+
+            const todayStr = formatDateISO(new Date());
+            const firstDay = new Date(calYear, calMonth, 1).getDay();
+            const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+            const overdueCount = state.tasks.filter(t => !t.done && t.due && t.due < todayStr).length;
+            const dueTodayCount = state.tasks.filter(t => !t.done && t.due === todayStr).length;
+
+            if (selectedCalDate) {
+                summary.textContent = `Showing tasks due on ${selectedCalDate}`;
+                clearBtn.classList.remove('hidden');
+            } else if (overdueCount > 0 || dueTodayCount > 0) {
+                summary.innerHTML = `<span class="text-red-400 font-semibold">${overdueCount} overdue</span> • <span class="text-limeAccent font-semibold">${dueTodayCount} due today</span>`;
+                clearBtn.classList.add('hidden');
+            } else {
+                summary.textContent = 'All caught up! Click any date to filter tasks.';
+                clearBtn.classList.add('hidden');
+            }
+
+            let html = '';
+            for (let i = 0; i < firstDay; i++) {
+                html += `<div class="h-10 rounded-lg"></div>`;
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const dayTasks = state.tasks.filter(t => t.due === dateStr && !t.done);
+                const hasOverdue = dayTasks.length > 0 && dateStr < todayStr;
+                const isToday = dateStr === todayStr;
+                const isSelected = dateStr === selectedCalDate;
+
+                let cls = 'h-10 rounded-lg flex flex-col items-center justify-center text-xs font-medium transition relative border ';
+                if (isSelected) {
+                    cls += 'bg-limeAccent text-black border-limeAccent font-bold';
+                } else if (isToday) {
+                    cls += 'bg-limeAccent/15 text-limeAccent border-limeAccent/50 font-bold';
+                } else {
+                    cls += 'bg-bgPanel text-gray-200 border-borderSubtle hover:border-limeAccent/40';
+                }
+
+                let dot = '';
+                if (dayTasks.length > 0) {
+                    const dotColor = hasOverdue ? 'bg-red-400' : (isSelected ? 'bg-black' : 'bg-limeAccent');
+                    dot = `<span class="w-1.5 h-1.5 rounded-full ${dotColor} mt-0.5"></span>`;
+                }
+
+                html += `<button type="button" onclick="selectCalendarDate('${dateStr}')" class="${cls}"><span>${d}</span>${dot}</button>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        function setTaskFilter(filter) {
+            taskFilter = filter;
+            ['all', 'assignment', 'daily', 'life'].forEach(f => {
+                const btn = document.getElementById('filter-' + f);
+                btn.className = f === filter
+                    ? 'task-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-limeAccent text-black'
+                    : 'task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white';
+            });
+            renderTasks();
+        }
+
+        function addTaskEntry(e) {
+            e.preventDefault();
+            const titleEl = document.getElementById('task-title');
+            const categoryEl = document.getElementById('task-category');
+            const dueEl = document.getElementById('task-due');
+            const title = titleEl.value.trim();
+            if (!title) return;
+            state.tasks.unshift({
+                id: Date.now(),
+                title,
+                category: categoryEl.value,
+                due: dueEl.value || '',
+                done: false
+            });
+            titleEl.value = '';
+            dueEl.value = '';
+            saveState();
+            renderAll();
+            showToast('Task added!');
+        }
+
+        function toggleTask(id) {
+            const task = state.tasks.find(t => t.id === id);
+            if (!task) return;
+            task.done = !task.done;
+            saveState();
+            renderAll();
+        }
+
+        function deleteTask(id) {
+            state.tasks = state.tasks.filter(t => t.id !== id);
+            saveState();
+            renderAll();
+        }
+
+        function renderTasks() {
+            renderCalendar();
+            const list = document.getElementById('tasks-list');
+            const todayStr = formatDateISO(new Date());
+            let filtered = taskFilter === 'all' ? state.tasks : state.tasks.filter(t => t.category === taskFilter);
+            if (selectedCalDate) {
+                filtered = filtered.filter(t => t.due === selectedCalDate);
+            }
+            if (!filtered.length) {
+                list.innerHTML = '<p class="text-sm text-textMuted">No tasks match this filter yet.</p>';
+                return;
+            }
+            list.innerHTML = filtered.map(t => {
+                let badge = '';
+                if (!t.done && t.due) {
+                    if (t.due < todayStr) badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">Overdue • ${t.due}</span>`;
+                    else if (t.due === todayStr) badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-limeAccent/20 text-limeAccent">Due Today</span>`;
+                    else badge = `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-bgPanel text-textMuted border border-borderSubtle">Due ${t.due}</span>`;
+                }
                 return `
-                    <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
-                        <div class="w-full relative flex items-end justify-center h-full">
-                            <div class="bar-animate w-full max-w-[46px] rounded-xl transition-all duration-300 ${isActive ? 'bg-limeAccent glow-lime' : 'bar-hatch border border-borderSubtle group-hover:border-limeAccent/40'}" style="height: ${heightPct}%; animation-delay: ${delay}s;"></div>
-                        </div>
-                        <span class="text-[11px] ${isActive ? 'text-white font-semibold' : 'text-textMuted'}">${label}</span>
+                    <div class="bg-bgCard border border-borderSubtle rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+                        <button type="button" onclick="toggleTask(${t.id})" class="flex items-center gap-3 text-left flex-1 min-w-0">
+                            <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${t.done ? 'bg-limeAccent border-limeAccent text-black font-bold' : 'border-borderSubtle'}">
+                                ${t.done ? '✓' : ''}
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-medium truncate ${t.done ? 'line-through text-textMuted' : 'text-white'}">${escapeHtml(t.title)}</p>
+                                <div class="flex flex-wrap items-center gap-2 mt-1">
+                                    <span class="text-[10px] uppercase tracking-wider text-limeAccent">${escapeHtml(t.category)}</span>
+                                    ${badge}
+                                </div>
+                            </div>
+                        </button>
+                        <button type="button" onclick="deleteTask(${t.id})" class="text-xs text-textMuted hover:text-red-400 transition shrink-0">Delete</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ---- OVERVIEW KPIs, CHART & HEATMAP ----
+        function setChartCategory(cat) {
+            currentChart = cat;
+            ['finance', 'study', 'skills'].forEach(c => {
+                const btn = document.getElementById('chart-btn-' + c);
+                btn.className = c === cat
+                    ? 'chart-tab px-3 py-1 rounded-lg text-xs font-semibold bg-limeAccent text-black transition'
+                    : 'chart-tab px-3 py-1 rounded-lg text-xs font-medium text-textMuted hover:text-white transition';
+            });
+            renderChart();
+        }
+
+        function renderChart() {
+            const titleEl = document.getElementById('chart-title');
+            const container = document.getElementById('bar-chart-container');
+            let items = [];
+            if (currentChart === 'finance') {
+                titleEl.textContent = 'Finance Overview (RM)';
+                const income = state.finance.filter(f => f.type === 'income').reduce((a, b) => a + Number(b.amount), 0);
+                const expense = state.finance.filter(f => f.type === 'expense').reduce((a, b) => a + Number(b.amount), 0);
+                items = [
+                    { label: 'Income', value: income },
+                    { label: 'Expense', value: expense },
+                    { label: 'Balance', value: Math.max(0, income - expense) }
+                ];
+            } else if (currentChart === 'study') {
+                titleEl.textContent = 'Study Hours by Subject';
+                items = state.study.slice(0, 6).map(s => ({ label: s.subject.slice(0, 8), value: Number(s.hours) }));
+            } else {
+                titleEl.textContent = 'Skills Level (%)';
+                items = state.skills.slice(0, 6).map(s => ({ label: s.name.slice(0, 8), value: Number(s.level) }));
+            }
+            if (!items.length) {
+                container.innerHTML = '<p class="text-xs text-textMuted m-auto">No data yet for this category.</p>';
+                return;
+            }
+            const maxVal = Math.max(...items.map(i => i.value), 1);
+            container.innerHTML = items.map((item, idx) => {
+                const pct = Math.max(8, Math.round((item.value / maxVal) * 100));
+                return `
+                    <div class="flex-1 flex flex-col items-center justify-end h-full gap-2">
+                        <span class="text-[11px] font-semibold text-white">${item.value}</span>
+                        <div class="w-full max-w-[60px] rounded-t-xl bg-limeAccent bar-animate" style="height:${pct}%; animation-delay:${idx * 0.06}s"></div>
+                        <span class="text-[10px] text-textMuted truncate max-w-[64px]">${escapeHtml(item.label)}</span>
                     </div>
                 `;
             }).join('');
@@ -724,442 +1015,132 @@ print("Pass probability:", sigmoid(np.dot([[5, 0.7]], w) + b)[0][0])</code></pre
 
         function renderHeatmap() {
             const container = document.getElementById('heatmap-container');
-            if (!container) return;
-            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-            const colors = ['bg-[#1a1d19]', 'bg-[#2f4211]', 'bg-[#4f7316]', 'bg-[#7acc00]', 'bg-limeAccent'];
-            container.innerHTML = days.map((day, dIdx) => {
-                const cells = Array.from({ length: 16 }, (_, i) => {
-                    const level = (dIdx * 3 + i * 2 + 1) % 5 === 0 ? 4 : (i > 4 && i < 12 ? ((dIdx + i) % 4) : (i % 2 === 0 ? 1 : 0));
-                    return `<div class="w-5 h-5 sm:w-6 sm:h-6 rounded-md ${colors[level]} border border-white/5 shrink-0"></div>`;
-                }).join('');
-                return `
-                    <div class="flex items-center gap-2">
-                        <span class="w-8 text-[11px] text-textMuted shrink-0">${day}</span>
-                        <div class="flex gap-1.5">${cells}</div>
-                    </div>
-                `;
-            }).join('');
+            const colors = ['bg-[#1a1d19] border border-borderSubtle', 'bg-[#466316]', 'bg-[#7acc00]', 'bg-limeAccent'];
+            let html = '';
+            for (let row = 0; row < 4; row++) {
+                html += '<div class="flex gap-1.5">';
+                for (let col = 0; col < 14; col++) {
+                    const seed = (row * 14 + col + state.study.length + state.tasks.filter(t => t.done).length) % 4;
+                    html += `<span class="w-4 h-4 rounded-sm ${colors[seed]} shrink-0"></span>`;
+                }
+                html += '</div>';
+            }
+            container.innerHTML = html;
         }
 
-        function renderAll() {
-            // Profile UI
-            const profile = state.profile || defaultState.profile;
-            const avatarEl = document.getElementById('profile-avatar');
-            const nameEl = document.getElementById('profile-name');
-            const roleEl = document.getElementById('profile-role');
-            if (avatarEl) {
-                if (profile.media && profile.mediaType === 'video') {
-                    avatarEl.innerHTML = `<video src="${profile.media}" autoplay loop muted playsinline class="w-full h-full object-cover rounded-xl"></video>`;
-                    avatarEl.classList.remove('text-black', 'font-bold', 'text-lg');
-                    avatarEl.classList.add('overflow-hidden', 'p-0');
-                } else if (profile.media && profile.mediaType === 'image') {
-                    avatarEl.innerHTML = `<img src="${profile.media}" alt="Profile" class="w-full h-full object-cover rounded-xl">`;
-                    avatarEl.classList.remove('text-black', 'font-bold', 'text-lg');
-                    avatarEl.classList.add('overflow-hidden', 'p-0');
-                } else {
-                    avatarEl.innerHTML = '';
-                    avatarEl.textContent = (profile.avatar || 'L').toUpperCase();
-                    avatarEl.classList.add('text-black', 'font-bold', 'text-lg');
-                    avatarEl.classList.remove('overflow-hidden', 'p-0');
-                }
-            }
-            if (nameEl) nameEl.textContent = profile.name || 'LifeOS';
-            if (roleEl) roleEl.textContent = profile.role || 'Personal Dashboard';
-
-            // Study KPI & list
-            const totalHours = state.study.reduce((sum, s) => sum + Number(s.hours || 0), 0);
-            document.getElementById('kpi-study-hours').textContent = `${totalHours.toFixed(1).replace(/\.0$/, '')}h`;
-            document.getElementById('study-list').innerHTML = state.study.length
-                ? state.study.map(s => `
-                    <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex items-center justify-between">
-                        <div>
-                            <p class="font-semibold text-white text-sm">${s.subject}</p>
-                            <p class="text-xs text-textMuted">${s.date}</p>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="text-sm font-bold text-limeAccent">${s.hours}h</span>
-                            <button onclick="deleteStudy(${s.id})" class="text-xs text-red-400 hover:underline">Delete</button>
-                        </div>
-                    </div>
-                `).join('')
-                : `<p class="text-sm text-textMuted">No study sessions yet.</p>`;
-
-            // Finance KPI & list (RM)
-            const balance = state.finance.reduce((sum, f) => sum + (f.type === 'income' ? Number(f.amount) : -Number(f.amount)), 0);
-            document.getElementById('kpi-balance').textContent = `RM ${balance.toFixed(2).replace(/\.00$/, '')}`;
-            document.getElementById('finance-list').innerHTML = state.finance.length
-                ? state.finance.map(f => `
-                    <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex items-center justify-between">
-                        <div>
-                            <p class="font-semibold text-white text-sm">${f.desc}</p>
-                            <p class="text-xs text-textMuted">${f.date} • ${f.type.toUpperCase()}</p>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="text-sm font-bold ${f.type === 'income' ? 'text-limeAccent' : 'text-red-400'}">
-                                ${f.type === 'income' ? '+' : '-'}RM ${Number(f.amount).toFixed(2)}
-                            </span>
-                            <button onclick="deleteFinance(${f.id})" class="text-xs text-red-400 hover:underline">Delete</button>
-                        </div>
-                    </div>
-                `).join('')
-                : `<p class="text-sm text-textMuted">No finance entries yet.</p>`;
-
-            // Skills KPI, Overview Ledger & list
+        function renderOverview() {
+            const totalStudy = state.study.reduce((sum, s) => sum + Number(s.hours), 0);
+            const income = state.finance.filter(f => f.type === 'income').reduce((a, b) => a + Number(b.amount), 0);
+            const expense = state.finance.filter(f => f.type === 'expense').reduce((a, b) => a + Number(b.amount), 0);
+            const balance = income - expense;
             const avgSkill = state.skills.length
-                ? Math.round(state.skills.reduce((sum, s) => sum + Number(s.level || 0), 0) / state.skills.length)
+                ? Math.round(state.skills.reduce((a, b) => a + Number(b.level), 0) / state.skills.length)
                 : 0;
-            document.getElementById('kpi-skills-avg').textContent = `${avgSkill}%`;
-
-            document.getElementById('overview-skills-list').innerHTML = state.skills.slice(0, 4).map(s => `
-                <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3 flex flex-col gap-2">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="font-semibold text-white">${s.name}</span>
-                        <span class="text-limeAccent font-semibold">${s.level}%</span>
-                    </div>
-                    <div class="w-full h-1.5 rounded-full bg-bgCard overflow-hidden">
-                        <div class="h-full bg-limeAccent rounded-full" style="width: ${s.level}%"></div>
-                    </div>
-                </div>
-            `).join('');
-
-            document.getElementById('skills-list').innerHTML = state.skills.length
-                ? state.skills.map(s => `
-                    <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-col gap-2">
-                        <div class="flex items-center justify-between">
-                            <p class="font-semibold text-white text-sm">${s.name}</p>
-                            <div class="flex items-center gap-2">
-                                <span class="text-sm font-bold text-limeAccent">${s.level}%</span>
-                                <button onclick="incrementSkill(${s.id}, 5)" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-limeAccent/15 text-limeAccent hover:bg-limeAccent hover:text-black transition">+5%</button>
-                                <button onclick="deleteSkill(${s.id})" class="text-xs text-red-400 hover:underline">Delete</button>
-                            </div>
-                        </div>
-                        <div class="w-full h-2 rounded-full bg-bgPanel overflow-hidden">
-                            <div class="h-full bg-limeAccent rounded-full transition-all duration-300" style="width: ${s.level}%"></div>
-                        </div>
-                    </div>
-                `).join('')
-                : `<p class="text-sm text-textMuted">No skills added yet.</p>`;
-
-            // Tasks KPI & list
-            const doneCount = state.tasks.filter(t => t.done).length;
+            const doneTasks = state.tasks.filter(t => t.done).length;
             const totalTasks = state.tasks.length;
-            const pct = totalTasks ? Math.round((doneCount / totalTasks) * 100) : 0;
-            document.getElementById('kpi-tasks-done').textContent = `${doneCount}/${totalTasks}`;
-            document.getElementById('kpi-tasks-pct').textContent = `${pct}%`;
+            const pctTasks = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
 
-            // Dynamic Insights Card text based on real user data
-            const insightEl = document.getElementById('insight-text');
-            if (insightEl) {
-                const pendingAssignments = state.tasks.filter(t => t.category === 'assignment' && !t.done).length;
-                if (pendingAssignments > 0) {
-                    insightEl.textContent = `You have ${totalHours.toFixed(1).replace(/\.0$/, '')}h studied and RM ${balance.toFixed(2).replace(/\.00$/, '')} balance. Focus on finishing ${pendingAssignments} pending Assignment${pendingAssignments > 1 ? 's' : ''} today!`;
-                } else {
-                    insightEl.textContent = `Great pace! You've logged ${totalHours.toFixed(1).replace(/\.0$/, '')}h of study, completed ${pct}% of tasks, and average ${avgSkill}% across your skills.`;
+            document.getElementById('kpi-study-hours').textContent = `${totalStudy}h`;
+            document.getElementById('kpi-balance').textContent = `RM ${balance.toFixed(0)}`;
+            document.getElementById('kpi-skills-avg').textContent = `${avgSkill}%`;
+            document.getElementById('kpi-tasks-done').textContent = `${doneTasks}/${totalTasks}`;
+            document.getElementById('kpi-tasks-pct').textContent = `${pctTasks}%`;
+
+            document.getElementById('insight-text').textContent =
+                `You've logged ${totalStudy}h of study, completed ${doneTasks}/${totalTasks} tasks (${pctTasks}%), and hold a net balance of RM ${balance.toFixed(2)}.`;
+            renderChart();
+            renderHeatmap();
+        }
+
+        // ---- AI LAB NEURON ----
+        function updateNeuronUI(lossText) {
+            document.getElementById('ai-steps').textContent = neuron.steps;
+            document.getElementById('ai-weight').textContent = neuron.w.toFixed(2);
+            document.getElementById('ai-bias').textContent = neuron.b.toFixed(2);
+            if (lossText !== undefined) document.getElementById('ai-loss').textContent = lossText;
+        }
+
+        function trainNeuron(iterations) {
+            const xs = [1, 2, 3, 4];
+            const ys = [3, 5, 7, 9];
+            const lr = 0.05;
+            let loss = 0;
+            for (let i = 0; i < iterations; i++) {
+                let dw = 0, db = 0;
+                loss = 0;
+                for (let j = 0; j < xs.length; j++) {
+                    const pred = neuron.w * xs[j] + neuron.b;
+                    const err = pred - ys[j];
+                    loss += err * err;
+                    dw += (2 / xs.length) * err * xs[j];
+                    db += (2 / xs.length) * err;
                 }
+                loss /= xs.length;
+                neuron.w -= lr * dw;
+                neuron.b -= lr * db;
+                neuron.steps++;
             }
-
-            const filteredTasks = activeTaskFilter === 'all'
-                ? state.tasks
-                : state.tasks.filter(t => t.category === activeTaskFilter);
-
-            const badgeColors = {
-                assignment: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
-                daily: 'bg-limeAccent/15 text-limeAccent border-limeAccent/30',
-                life: 'bg-purple-500/15 text-purple-300 border-purple-500/30'
-            };
-
-            document.getElementById('tasks-list').innerHTML = filteredTasks.length
-                ? filteredTasks.map(t => `
-                    <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex items-center justify-between gap-3">
-                        <label class="flex items-center gap-3 cursor-pointer flex-1">
-                            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" class="w-4 h-4 accent-[#a3ff12]">
-                            <span class="text-sm ${t.done ? 'line-through text-textMuted' : 'text-white font-medium'}">${t.title}</span>
-                        </label>
-                        <div class="flex items-center gap-3">
-                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border uppercase ${badgeColors[t.category] || ''}">${t.category}</span>
-                            <button onclick="deleteTask(${t.id})" class="text-xs text-red-400 hover:underline">Delete</button>
-                        </div>
-                    </div>
-                `).join('')
-                : `<p class="text-sm text-textMuted">No tasks in this category.</p>`;
+            updateNeuronUI(loss.toFixed(4));
         }
 
-        // CRUD Handlers
-        let pendingProfileMedia = null;
-        let pendingProfileMediaType = null;
-
-        function renderProfileMediaPreview(media, mediaType) {
-            const preview = document.getElementById('profile-media-preview');
-            if (!preview) return;
-            if (media && mediaType === 'video') {
-                preview.innerHTML = `<video src="${media}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
-            } else if (media && mediaType === 'image') {
-                preview.innerHTML = `<img src="${media}" alt="Preview" class="w-full h-full object-cover">`;
-            } else {
-                preview.innerHTML = 'None';
-            }
+        function resetNeuron() {
+            neuron = { w: 0.1, b: 0.0, steps: 0 };
+            updateNeuronUI('—');
         }
 
-        function handleProfileMediaUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const hint = document.getElementById('profile-media-hint');
-            const isVideo = file.type.startsWith('video/');
-            const isImage = file.type.startsWith('image/');
-            if (!isVideo && !isImage) {
-                if (hint) hint.textContent = 'Please select a valid image or video file.';
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = () => {
-                const dataUrl = reader.result;
-                if (isVideo) {
-                    const tempVideo = document.createElement('video');
-                    tempVideo.preload = 'metadata';
-                    tempVideo.onloadedmetadata = () => {
-                        pendingProfileMedia = dataUrl;
-                        pendingProfileMediaType = 'video';
-                        renderProfileMediaPreview(pendingProfileMedia, pendingProfileMediaType);
-                        if (hint) hint.textContent = `Video ready (${tempVideo.duration.toFixed(1)}s). Click Save Profile!`;
-                    };
-                    tempVideo.onerror = () => {
-                        pendingProfileMedia = dataUrl;
-                        pendingProfileMediaType = 'video';
-                        renderProfileMediaPreview(pendingProfileMedia, pendingProfileMediaType);
-                        if (hint) hint.textContent = 'Video ready. Click Save Profile!';
-                    };
-                    tempVideo.src = dataUrl;
-                } else {
-                    pendingProfileMedia = dataUrl;
-                    pendingProfileMediaType = 'image';
-                    renderProfileMediaPreview(pendingProfileMedia, pendingProfileMediaType);
-                    if (hint) hint.textContent = 'Image ready. Click Save Profile!';
-                }
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function clearProfileMedia() {
-            pendingProfileMedia = null;
-            pendingProfileMediaType = null;
-            const input = document.getElementById('input-profile-media');
-            if (input) input.value = '';
-            renderProfileMediaPreview(null, null);
-            const hint = document.getElementById('profile-media-hint');
-            if (hint) hint.textContent = 'Media removed. Your initials will be shown.';
-        }
-
-        function openProfileModal() {
-            const profile = state.profile || defaultState.profile;
-            document.getElementById('input-profile-name').value = profile.name || '';
-            document.getElementById('input-profile-role').value = profile.role || '';
-            document.getElementById('input-profile-avatar').value = profile.avatar || '';
-            pendingProfileMedia = profile.media || null;
-            pendingProfileMediaType = profile.mediaType || null;
-            renderProfileMediaPreview(pendingProfileMedia, pendingProfileMediaType);
-            const hint = document.getElementById('profile-media-hint');
-            if (hint) hint.textContent = 'Supports PNG, JPG, GIF, MP4, WebM. No duration limit (large files may exceed browser storage).';
-            const modal = document.getElementById('profile-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-        function closeProfileModal() {
-            const modal = document.getElementById('profile-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-        function saveProfile(e) {
-            e.preventDefault();
-            const name = document.getElementById('input-profile-name').value.trim();
-            const role = document.getElementById('input-profile-role').value.trim();
-            const avatar = document.getElementById('input-profile-avatar').value.trim().toUpperCase().slice(0, 2);
-            if (!name || !role || !avatar) return;
-            state.profile = {
-                name,
-                role,
-                avatar,
-                media: pendingProfileMedia,
-                mediaType: pendingProfileMediaType
-            };
-            closeProfileModal();
-            saveState('Profile updated!');
-            renderAll();
-        }
-        function addStudyEntry(e) {
-            e.preventDefault();
-            const subject = document.getElementById('study-subject').value.trim();
-            const hours = parseFloat(document.getElementById('study-hours').value);
-            if (!subject || isNaN(hours)) return;
-            state.study.unshift({ id: Date.now(), subject, hours, date: new Date().toISOString().slice(0, 10) });
-            e.target.reset();
-            saveState('Study session added!');
-            renderAll();
-        }
-        function deleteStudy(id) {
-            state.study = state.study.filter(s => s.id !== id);
-            saveState('Study session deleted.');
-            renderAll();
-        }
-
-        function addFinanceEntry(e) {
-            e.preventDefault();
-            const desc = document.getElementById('finance-desc').value.trim();
-            const amount = parseFloat(document.getElementById('finance-amount').value);
-            const type = document.getElementById('finance-type').value;
-            if (!desc || isNaN(amount)) return;
-            state.finance.unshift({ id: Date.now(), desc, amount, type, date: new Date().toISOString().slice(0, 10) });
-            e.target.reset();
-            saveState('Finance entry saved (RM)!');
-            renderAll();
-        }
-        function deleteFinance(id) {
-            state.finance = state.finance.filter(f => f.id !== id);
-            saveState('Finance entry deleted.');
-            renderAll();
-        }
-
-        function addSkillEntry(e) {
-            e.preventDefault();
-            const name = document.getElementById('skill-name').value.trim();
-            const level = Math.min(100, Math.max(0, parseInt(document.getElementById('skill-level').value, 10)));
-            if (!name || isNaN(level)) return;
-            state.skills.unshift({ id: Date.now(), name, level });
-            e.target.reset();
-            saveState('Skill added!');
-            renderAll();
-        }
-        function deleteSkill(id) {
-            state.skills = state.skills.filter(s => s.id !== id);
-            saveState('Skill deleted.');
-            renderAll();
-        }
-        function incrementSkill(id, delta) {
-            const s = state.skills.find(x => x.id === id);
-            if (!s) return;
-            s.level = Math.min(100, Math.max(0, Number(s.level) + delta));
-            saveState(`${s.name} leveled up to ${s.level}%!`);
-            renderAll();
-        }
+        // ---- BACKUP ----
         function exportData() {
             const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `lifeos-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = 'lifeos-backup.json';
             a.click();
             URL.revokeObjectURL(url);
             showToast('Backup exported!');
         }
-        function importData(e) {
-            const file = e.target.files[0];
+
+        function importData(event) {
+            const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = () => {
+            reader.onload = function(e) {
                 try {
-                    const parsed = JSON.parse(reader.result);
-                    if (parsed && Array.isArray(parsed.study) && Array.isArray(parsed.finance) && Array.isArray(parsed.skills) && Array.isArray(parsed.tasks)) {
-                        state = parsed;
-                        saveState('Backup restored!');
-                        renderAll();
-                    } else {
-                        showToast('Invalid backup file.');
-                    }
-                } catch {
-                    showToast('Could not read JSON file.');
+                    const imported = JSON.parse(e.target.result);
+                    state = {
+                        profile: imported.profile || defaultState.profile,
+                        study: Array.isArray(imported.study) ? imported.study : [],
+                        finance: Array.isArray(imported.finance) ? imported.finance : [],
+                        skills: Array.isArray(imported.skills) ? imported.skills : [],
+                        tasks: Array.isArray(imported.tasks) ? imported.tasks : []
+                    };
+                    saveState();
+                    renderAll();
+                    showToast('Backup imported!');
+                } catch (err) {
+                    showToast('Invalid JSON backup file.');
                 }
             };
             reader.readAsText(file);
-            e.target.value = '';
-        }
-        function toggleTask(id) {
-            const t = state.tasks.find(x => x.id === id);
-            if (t) t.done = !t.done;
-            saveState('Task updated!');
-            renderAll();
-        }
-        function deleteTask(id) {
-            state.tasks = state.tasks.filter(t => t.id !== id);
-            saveState('Task deleted.');
-            renderAll();
-        }
-        function setTaskFilter(filter) {
-            activeTaskFilter = filter;
-            ['all', 'assignment', 'daily', 'life'].forEach(f => {
-                const btn = document.getElementById(`filter-${f}`);
-                if (!btn) return;
-                if (f === filter) {
-                    btn.className = 'task-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-limeAccent text-black';
-                } else {
-                    btn.className = 'task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white';
-                }
-            });
-            renderAll();
         }
 
-        // Initial render on load
-        // ===== AI Lab Logic =====
-        const aiData = [
-            { x1: 0.1, x2: 0.2, y: 0 }, { x1: 0.2, x2: 0.3, y: 0 },
-            { x1: 0.3, x2: 0.4, y: 0 }, { x1: 0.5, x2: 0.6, y: 1 },
-            { x1: 0.7, x2: 0.7, y: 1 }, { x1: 0.9, x2: 0.9, y: 1 }
-        ];
-        let aiW1 = 0.2, aiW2 = 0.1, aiB = -0.5, aiEpochs = 0;
-        const aiSig = z => 1 / (1 + Math.exp(-z));
-        function aiAvgLoss() {
-            return aiData.reduce((s, d) => s + Math.pow(aiSig(aiW1 * d.x1 + aiW2 * d.x2 + aiB) - d.y, 2), 0) / aiData.length;
-        }
-        function aiTrainEpochs(n) {
-            for (let i = 0; i < n; i++) {
-                let dw1 = 0, dw2 = 0, db = 0;
-                aiData.forEach(d => {
-                    const p = aiSig(aiW1 * d.x1 + aiW2 * d.x2 + aiB);
-                    const g = 2 * (p - d.y) * p * (1 - p);
-                    dw1 += g * d.x1; dw2 += g * d.x2; db += g;
-                });
-                aiW1 -= 0.5 * (dw1 / aiData.length);
-                aiW2 -= 0.5 * (dw2 / aiData.length);
-                aiB -= 0.5 * (db / aiData.length);
-                aiEpochs++;
-            }
-            aiUpdateLab();
-        }
-        function aiResetNeuron() {
-            aiW1 = 0.2; aiW2 = 0.1; aiB = -0.5; aiEpochs = 0;
-            aiUpdateLab();
-        }
-        function aiUpdateLab() {
-            const hEl = document.getElementById('ai-slider-h');
-            const sEl = document.getElementById('ai-slider-s');
-            if (!hEl || !sEl) return;
-            const h = parseFloat(hEl.value), s = parseFloat(sEl.value);
-            document.getElementById('ai-val-h').textContent = `${h.toFixed(1)}h`;
-            document.getElementById('ai-val-s').textContent = `${s}%`;
-            const prob = aiSig(aiW1 * (h / 10) + aiW2 * (s / 100) + aiB);
-            document.getElementById('ai-pred-pct').textContent = `${Math.round(prob * 100)}%`;
-            document.getElementById('ai-pred-lbl').textContent = prob >= 0.5 ? 'Likely to Pass' : 'Needs More Study';
-            document.getElementById('ai-epochs').textContent = aiEpochs;
-            document.getElementById('ai-loss').textContent = aiAvgLoss().toFixed(3);
-            document.getElementById('ai-w1').textContent = aiW1.toFixed(2);
-            document.getElementById('ai-w2').textContent = aiW2.toFixed(2);
-        }
-        function copyAiCode() {
-            const code = document.getElementById('ai-code-block');
-            if (!code) return;
-            const ta = document.createElement('textarea');
-            ta.value = code.innerText;
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); } catch {}
-            document.body.removeChild(ta);
-            showToast('Python code copied!');
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            renderAll();
-            updateBarChart();
-            renderHeatmap();
-            aiUpdateLab();
-        });
+        function renderAll() {
+            renderProfile();
+            renderOverview();
+            renderStudy();
+            renderFinance();
+            renderSkills();
+            renderTasks();
+        }
+
+        renderAll();
+        updateNeuronUI('—');
     </script>
 </body>
 </html>
