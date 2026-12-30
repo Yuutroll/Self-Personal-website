@@ -1,1146 +1,404 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LifeOS — Personal Progress Dashboard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-                    colors: {
-                        bgBase: '#0b0c0a',
-                        bgPanel: '#121411',
-                        bgCard: '#161815',
-                        borderSubtle: '#232621',
-                        limeAccent: '#a3ff12',
-                        limeDim: '#7acc00',
-                        textMuted: '#7d827a',
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #0b0c0a;
-            color: #f3f4f6;
-            font-family: 'Inter', system-ui, sans-serif;
-            overflow-x: hidden;
-        }
-        .glow-lime { box-shadow: 0 0 24px rgba(163, 255, 18, 0.25); }
-        .pulse-glow { animation: pulseGlow 3.2s ease-in-out infinite; }
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 18px rgba(163, 255, 18, 0.18); }
-            50% { box-shadow: 0 0 34px rgba(163, 255, 18, 0.36); }
-        }
-        .fade-up {
-            opacity: 0;
-            animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes fadeUpIn {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .bar-animate {
-            transform-origin: bottom;
-            animation: barGrowUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-        }
-        @keyframes barGrowUp {
-            from { transform: scaleY(0); opacity: 0.4; }
-            to { transform: scaleY(1); opacity: 1; }
-        }
-        .kpi-card { transition: transform 0.25s ease, border-color 0.25s ease; }
-        .kpi-card:hover { transform: translateY(-2px); border-color: rgba(163, 255, 18, 0.35); }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #0b0c0a; }
-        ::-webkit-scrollbar-thumb { background: #262924; border-radius: 999px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeOS — Personal Progress Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},colors:{bgBase:'#0b0c0a',bgPanel:'#121411',bgCard:'#161815',borderSubtle:'#232621',limeAccent:'#a3ff12',limeDim:'#7acc00',textMuted:'#7d827a'}}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{background:#0b0c0a;color:#f3f4f6;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+.glow-lime{box-shadow:0 0 24px rgba(163,255,18,.25)}
+.pulse-glow{animation:pulseGlow 3.2s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 18px rgba(163,255,18,.18)}50%{box-shadow:0 0 34px rgba(163,255,18,.36)}}
+.fade-up{opacity:0;animation:fadeUpIn .55s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes fadeUpIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.bar-animate{transform-origin:bottom;animation:barGrowUp .65s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes barGrowUp{from{transform:scaleY(0);opacity:.4}to{transform:scaleY(1);opacity:1}}
+.kpi-card{transition:transform .25s ease,border-color .25s ease}
+.kpi-card:hover{transform:translateY(-2px);border-color:rgba(163,255,18,.35)}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:#0b0c0a}::-webkit-scrollbar-thumb{background:#262924;border-radius:999px}
+</style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row bg-bgBase text-gray-100">
+<aside class="w-full md:w-20 lg:w-64 bg-bgPanel border-b md:border-b-0 md:border-r border-borderSubtle flex md:flex-col justify-between p-3 md:p-4 shrink-0 z-20">
+  <div class="flex md:flex-col items-center md:items-stretch gap-3 md:gap-6 w-full">
+    <button type="button" onclick="openProfileModal()" title="Edit Profile" class="flex items-center gap-3 px-1.5 py-1 rounded-xl hover:bg-bgCard transition text-left group">
+      <div id="profile-avatar" class="w-9 h-9 rounded-xl bg-limeAccent flex items-center justify-center text-black font-bold text-lg glow-lime shrink-0 overflow-hidden">L</div>
+      <div class="hidden lg:block min-w-0">
+        <p id="profile-name" class="font-bold text-sm tracking-wide text-white leading-tight truncate group-hover:text-limeAccent transition">LifeOS</p>
+        <p id="profile-role" class="text-[11px] text-textMuted truncate">Personal Dashboard</p>
+      </div>
+    </button>
+    <nav class="flex md:flex-col gap-1.5 overflow-x-auto md:overflow-visible w-full">
+      <button type="button" onclick="switchTab('overview')" id="nav-overview" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-limeAccent/10 text-limeAccent border border-limeAccent/30 shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="hidden lg:inline">Overview</span></button>
+      <button type="button" onclick="switchTab('study')" id="nav-study" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="hidden lg:inline">Study</span></button>
+      <button type="button" onclick="switchTab('finance')" id="nav-finance" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="hidden lg:inline">Finance (RM)</span></button>
+      <button type="button" onclick="switchTab('skills')" id="nav-skills" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span class="hidden lg:inline">Skills</span></button>
+      <button type="button" onclick="switchTab('tasks')" id="nav-tasks" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="hidden lg:inline">Tasks</span></button>
+      <button type="button" onclick="switchTab('ailab')" id="nav-ailab" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg><span class="hidden lg:inline">AI Lab</span></button>
+    </nav>
+  </div>
+  <div class="hidden md:flex flex-col gap-2 pt-4 border-t border-borderSubtle">
+    <div class="flex items-center gap-2 px-2 text-xs text-textMuted"><span class="w-2 h-2 rounded-full bg-limeAccent"></span><span class="hidden lg:inline">Auto-saved locally</span></div>
+    <div class="hidden lg:flex items-center gap-1.5 px-2 pt-1">
+      <button type="button" onclick="exportData()" class="flex-1 text-[11px] font-medium px-2 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-textMuted hover:text-white hover:border-limeAccent/40 transition">Export</button>
+      <label class="flex-1 text-center text-[11px] font-medium px-2 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-textMuted hover:text-white hover:border-limeAccent/40 transition cursor-pointer">Import<input type="file" accept="application/json" onchange="importData(event)" class="hidden"></label>
+    </div>
+  </div>
+</aside>
 
-    <!-- Sidebar Navigation -->
-    <aside class="w-full md:w-20 lg:w-64 bg-bgPanel border-b md:border-b-0 md:border-r border-borderSubtle flex md:flex-col justify-between p-3 md:p-4 shrink-0 z-20">
-        <div class="flex md:flex-col items-center md:items-stretch gap-3 md:gap-6 w-full">
-            <!-- Profile Trigger -->
-            <button type="button" onclick="openProfileModal()" title="Edit Profile" class="flex items-center gap-3 px-1.5 py-1 rounded-xl hover:bg-bgCard transition text-left group">
-                <div id="profile-avatar" class="w-9 h-9 rounded-xl bg-limeAccent flex items-center justify-center text-black font-bold text-lg glow-lime shrink-0 overflow-hidden">
-                    L
-                </div>
-                <div class="hidden lg:block min-w-0">
-                    <p id="profile-name" class="font-bold text-sm tracking-wide text-white leading-tight truncate group-hover:text-limeAccent transition">LifeOS</p>
-                    <p id="profile-role" class="text-[11px] text-textMuted truncate">Personal Dashboard</p>
-                </div>
-            </button>
+<main class="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-bgCard border border-limeAccent/40 text-white px-4 py-3 rounded-xl shadow-xl text-sm flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-limeAccent"></span><span id="toast-text">Saved!</span></div>
 
-            <!-- Nav Links -->
-            <nav class="flex md:flex-col gap-1.5 overflow-x-auto md:overflow-visible w-full">
-                <button type="button" onclick="switchTab('overview')" id="nav-overview" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-limeAccent/10 text-limeAccent border border-limeAccent/30 shrink-0">
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                    <span class="hidden lg:inline">Overview</span>
-                </button>
-                <button type="button" onclick="switchTab('study')" id="nav-study" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                    <span class="hidden lg:inline">Study</span>
-                </button>
-                <button type="button" onclick="switchTab('finance')" id="nav-finance" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                    <span class="hidden lg:inline">Finance (RM)</span>
-                </button>
-                <button type="button" onclick="switchTab('skills')" id="nav-skills" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                    <span class="hidden lg:inline">Skills</span>
-                </button>
-                <button type="button" onclick="switchTab('tasks')" id="nav-tasks" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                    <span class="hidden lg:inline">Tasks</span>
-                </button>
-                <button type="button" onclick="switchTab('ailab')" id="nav-ailab" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0">
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg>
-                    <span class="hidden lg:inline">AI Lab</span>
-                </button>
-            </nav>
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-bgCard border border-borderSubtle rounded-2xl p-6 w-full max-w-md shadow-2xl">
+      <div class="flex items-center justify-between mb-5"><h2 class="text-lg font-bold text-white">Edit Profile</h2><button type="button" onclick="closeProfileModal()" class="text-textMuted hover:text-white text-xl leading-none">&times;</button></div>
+      <form onsubmit="saveProfile(event)" class="flex flex-col gap-4">
+        <div><label class="block text-xs font-semibold text-textMuted uppercase mb-1.5">Display Name</label><input id="input-profile-name" required type="text" maxlength="24" class="w-full bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent"></div>
+        <div><label class="block text-xs font-semibold text-textMuted uppercase mb-1.5">Role / Subtitle</label><input id="input-profile-role" required type="text" maxlength="32" class="w-full bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent"></div>
+        <div><label class="block text-xs font-semibold text-textMuted uppercase mb-1.5">Avatar Initial (1–2 letters)</label><input id="input-profile-avatar" required type="text" maxlength="2" class="w-full bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white uppercase focus:outline-none focus:border-limeAccent"></div>
+        <div>
+          <label class="block text-xs font-semibold text-textMuted uppercase mb-1.5">Profile Picture or Video</label>
+          <div class="flex items-center gap-3">
+            <div id="profile-media-preview" class="w-12 h-12 rounded-xl bg-bgPanel border border-borderSubtle flex items-center justify-center overflow-hidden shrink-0 text-xs text-textMuted">None</div>
+            <div class="flex flex-wrap gap-2">
+              <label class="px-3 py-2 rounded-xl text-xs font-medium bg-bgPanel border border-borderSubtle text-white hover:border-limeAccent/50 cursor-pointer transition">Upload Image / Video<input id="input-profile-media" type="file" accept="image/*,video/*" onchange="handleProfileMediaUpload(event)" class="hidden"></label>
+              <button type="button" onclick="clearProfileMedia()" class="px-3 py-2 rounded-xl text-xs font-medium bg-bgPanel border border-borderSubtle text-red-400 hover:border-red-400/50 transition">Remove</button>
+            </div>
+          </div>
         </div>
-
-        <!-- Backup / Save Indicator -->
-        <div class="hidden md:flex flex-col gap-2 pt-4 border-t border-borderSubtle">
-            <div class="flex items-center gap-2 px-2 text-xs text-textMuted">
-                <span class="w-2 h-2 rounded-full bg-limeAccent"></span>
-                <span class="hidden lg:inline">Auto-saved locally</span>
-            </div>
-            <div class="hidden lg:flex items-center gap-1.5 px-2 pt-1">
-                <button type="button" onclick="exportData()" class="flex-1 text-[11px] font-medium px-2 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-textMuted hover:text-white hover:border-limeAccent/40 transition">Export</button>
-                <label class="flex-1 text-center text-[11px] font-medium px-2 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-textMuted hover:text-white hover:border-limeAccent/40 transition cursor-pointer">
-                    Import
-                    <input type="file" accept="application/json" onchange="importData(event)" class="hidden">
-                </label>
-            </div>
+        <div class="flex items-center justify-end gap-2 mt-2">
+          <button type="button" onclick="closeProfileModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-bgPanel border border-borderSubtle text-textMuted hover:text-white transition">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-limeAccent text-black hover:bg-limeDim transition">Save Profile</button>
         </div>
-    </aside>
+      </form>
+    </div>
+  </div>
 
-    <!-- Main Content -->
-    <main class="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto">
-        <!-- Toast -->
-        <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-bgCard border border-limeAccent/40 text-white px-4 py-3 rounded-xl shadow-xl text-sm flex items-center gap-2.5">
-            <span class="w-2 h-2 rounded-full bg-limeAccent"></span>
-            <span id="toast-text">Saved!</span>
+  <section id="view-overview" class="flex flex-col gap-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 fade-up">
+      <div><h1 class="text-2xl font-bold text-white tracking-tight">Overview</h1><p class="text-xs sm:text-sm text-textMuted mt-0.5">Personal study, financial (RM), skills &amp; task progress</p></div>
+      <div class="flex items-center gap-2"><span class="text-xs px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-textMuted">Last 30 Days</span><button type="button" onclick="switchTab('tasks')" class="text-xs px-3 py-1.5 rounded-lg bg-limeAccent text-black font-semibold hover:bg-limeDim transition">+ Quick Task</button></div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="kpi-card bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between fade-up"><div class="flex items-center justify-between"><span class="text-[11px] font-semibold tracking-wider text-textMuted uppercase">Study Hours</span><button type="button" onclick="switchTab('study')" class="w-7 h-7 rounded-full bg-limeAccent text-black font-bold">+</button></div><div class="mt-4 flex items-baseline gap-2.5"><span id="kpi-study-hours" class="text-3xl font-bold text-white">0h</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-limeAccent/15 text-limeAccent">Active</span></div></div>
+      <div class="kpi-card bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between fade-up"><div class="flex items-center justify-between"><span class="text-[11px] font-semibold tracking-wider text-textMuted uppercase">Net Balance (RM)</span><button type="button" onclick="switchTab('finance')" class="w-7 h-7 rounded-full bg-limeAccent text-black font-bold">+</button></div><div class="mt-4 flex items-baseline gap-2.5"><span id="kpi-balance" class="text-3xl font-bold text-white">RM 0</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-limeAccent/15 text-limeAccent">MYR</span></div></div>
+      <div class="kpi-card bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between fade-up"><div class="flex items-center justify-between"><span class="text-[11px] font-semibold tracking-wider text-textMuted uppercase">Avg Skill Level</span><button type="button" onclick="switchTab('skills')" class="w-7 h-7 rounded-full bg-limeAccent text-black font-bold">+</button></div><div class="mt-4 flex items-baseline gap-2.5"><span id="kpi-skills-avg" class="text-3xl font-bold text-white">0%</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-limeAccent/15 text-limeAccent">Growing</span></div></div>
+      <div class="kpi-card bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between fade-up"><div class="flex items-center justify-between"><span class="text-[11px] font-semibold tracking-wider text-textMuted uppercase">Tasks Completed</span><button type="button" onclick="switchTab('tasks')" class="w-7 h-7 rounded-full bg-limeAccent text-black font-bold">+</button></div><div class="mt-4 flex items-baseline gap-2.5"><span id="kpi-tasks-done" class="text-3xl font-bold text-white">0/0</span><span id="kpi-tasks-pct" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-limeAccent/15 text-limeAccent">0%</span></div></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-4 bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col fade-up"><div class="flex items-center justify-between mb-4"><h2 class="text-sm font-semibold text-white">Skills Ledger</h2><button type="button" onclick="switchTab('skills')" class="text-xs px-2 py-1 rounded-md bg-bgPanel border border-borderSubtle text-textMuted hover:text-white">Manage</button></div><div id="overview-skills-list" class="flex flex-col gap-3 flex-1"></div></div>
+      <div class="lg:col-span-8 bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col fade-up">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div><h2 id="chart-title" class="text-lg font-bold text-white">Finance Overview (RM)</h2><p class="text-xs text-textMuted">Switch category to compare trends</p></div>
+          <div class="flex items-center gap-1 bg-bgPanel p-1 rounded-xl border border-borderSubtle">
+            <button type="button" onclick="setChartCategory('finance')" id="chart-btn-finance" class="chart-tab px-3 py-1 rounded-lg text-xs font-semibold bg-limeAccent text-black">Finance</button>
+            <button type="button" onclick="setChartCategory('study')" id="chart-btn-study" class="chart-tab px-3 py-1 rounded-lg text-xs font-medium text-textMuted hover:text-white">Study</button>
+            <button type="button" onclick="setChartCategory('skills')" id="chart-btn-skills" class="chart-tab px-3 py-1 rounded-lg text-xs font-medium text-textMuted hover:text-white">Skills</button>
+          </div>
         </div>
+        <div id="bar-chart-container" class="flex items-end justify-between gap-2 sm:gap-3 h-52 pt-4"></div>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-4 bg-limeAccent text-black rounded-2xl p-5 flex flex-col justify-between pulse-glow fade-up">
+        <div><span class="inline-flex items-center text-[11px] font-bold px-2.5 py-1 rounded-full bg-black text-limeAccent mb-4">Insights</span><p id="insight-text" class="text-lg font-bold leading-snug"></p></div>
+        <div class="flex items-center gap-1.5 mt-6"><span class="h-2 w-6 rounded-full bg-black"></span><span class="h-2 w-2 rounded-full bg-black/40"></span><span class="h-2 w-2 rounded-full bg-black/40"></span><span class="h-2 w-2 rounded-full bg-black/25"></span></div>
+      </div>
+      <div class="lg:col-span-8 bg-bgCard border border-borderSubtle rounded-2xl p-5 fade-up">
+        <div class="flex items-center justify-between mb-4"><h2 class="text-sm font-semibold text-white">Study Consistency Heatmap</h2><div class="flex items-center gap-1.5 text-[11px] text-textMuted"><span>Low</span><span class="w-3 h-3 rounded-sm bg-[#1a1d19] border border-borderSubtle"></span><span class="w-3 h-3 rounded-sm bg-[#466316]"></span><span class="w-3 h-3 rounded-sm bg-[#7acc00]"></span><span class="w-3 h-3 rounded-sm bg-limeAccent"></span><span>High</span></div></div>
+        <div id="heatmap-container" class="flex flex-col gap-1.5 overflow-x-auto pb-1"></div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Edit Profile Modal -->
-        <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-            <div class="bg-bgCard border border-borderSubtle rounded-2xl p-6 w-full max-w-md shadow-2xl">
-                <div class="flex items-center justify-between mb-5">
-                    <h2 class="text-lg font-bold text-white">Edit Profile</h2>
-                    <button type="button" onclick="closeProfileModal()" class="text-textMuted hover:text-white text-xl leading-none">&times;</button>
-                </div>
-                <form onsubmit="saveProfile(event)" class="flex flex-col gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-textMuted uppercase mb-1.5">Display Name</label>
-                        <input id="input-profile-name" required type="text" maxlength="24" placeholder="e.g. Alex" class="w-full bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-textMuted uppercase mb-1.5">Role / Subtitle</label>
-                        <input id="input-profile-role" required type="text" maxlength="32" placeholder="e.g. CS Student • KL" class="w-full bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-textMuted uppercase mb-1.5">Avatar Initial (1–2 letters)</label>
-                        <input id="input-profile-avatar" required type="text" maxlength="2" placeholder="e.g. A" class="w-full bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white uppercase focus:outline-none focus:border-limeAccent">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-textMuted uppercase mb-1.5">Profile Picture or Video</label>
-                        <div class="flex items-center gap-3">
-                            <div id="profile-media-preview" class="w-12 h-12 rounded-xl bg-bgPanel border border-borderSubtle flex items-center justify-center overflow-hidden shrink-0 text-xs text-textMuted">
-                                None
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <label class="px-3 py-2 rounded-xl text-xs font-medium bg-bgPanel border border-borderSubtle text-white hover:border-limeAccent/50 cursor-pointer transition">
-                                    Upload Image / Video
-                                    <input id="input-profile-media" type="file" accept="image/*,video/*" onchange="handleProfileMediaUpload(event)" class="hidden">
-                                </label>
-                                <button type="button" onclick="clearProfileMedia()" class="px-3 py-2 rounded-xl text-xs font-medium bg-bgPanel border border-borderSubtle text-red-400 hover:border-red-400/50 transition">Remove</button>
-                            </div>
-                        </div>
-                        <p class="text-[11px] text-textMuted mt-1.5">Supports PNG, JPG, GIF, MP4, WebM. No duration limit (large files may exceed browser storage).</p>
-                    </div>
-                    <div class="flex items-center justify-end gap-2 mt-2">
-                        <button type="button" onclick="closeProfileModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-bgPanel border border-borderSubtle text-textMuted hover:text-white transition">Cancel</button>
-                        <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-limeAccent text-black hover:bg-limeDim transition">Save Profile</button>
-                    </div>
-                </form>
-            </div>
+  <section id="view-study" class="hidden flex-col gap-6">
+    <div><h1 class="text-2xl font-bold text-white">Study Tracker</h1><p class="text-sm text-textMuted">Log your study sessions, subjects, and hours.</p></div>
+    <form onsubmit="addStudyEntry(event)" class="bg-bgCard border border-borderSubtle rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-4 gap-3">
+      <input id="study-subject" required type="text" placeholder="Subject (e.g. Calculus)" class="sm:col-span-2 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
+      <input id="study-hours" required type="number" step="0.5" min="0.5" placeholder="Hours" class="bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
+      <button type="submit" class="bg-limeAccent text-black font-semibold rounded-xl px-4 py-2.5 text-sm hover:bg-limeDim transition">Add Session</button>
+    </form>
+    <div id="study-list" class="flex flex-col gap-3"></div>
+  </section>
+
+  <section id="view-finance" class="hidden flex-col gap-6">
+    <div><h1 class="text-2xl font-bold text-white">Finance Tracker (RM)</h1><p class="text-sm text-textMuted">Track your income and expenses in Malaysian Ringgit (MYR).</p></div>
+    <form onsubmit="addFinanceEntry(event)" class="bg-bgCard border border-borderSubtle rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-5 gap-3">
+      <input id="finance-desc" required type="text" placeholder="Description (e.g. Allowance)" class="sm:col-span-2 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
+      <input id="finance-amount" required type="number" step="0.01" min="0.01" placeholder="Amount (RM)" class="bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
+      <select id="finance-type" class="bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent"><option value="income">Income (+)</option><option value="expense">Expense (-)</option></select>
+      <button type="submit" class="bg-limeAccent text-black font-semibold rounded-xl px-4 py-2.5 text-sm hover:bg-limeDim transition">Add Entry</button>
+    </form>
+    <div id="finance-list" class="flex flex-col gap-3"></div>
+  </section>
+
+  <section id="view-skills" class="hidden flex-col gap-6">
+    <div><h1 class="text-2xl font-bold text-white">Skills Mastery</h1><p class="text-sm text-textMuted">Monitor and level up your skills (0–100%).</p></div>
+    <form onsubmit="addSkillEntry(event)" class="bg-bgCard border border-borderSubtle rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-4 gap-3">
+      <input id="skill-name" required type="text" placeholder="Skill name (e.g. Python)" class="sm:col-span-2 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
+      <input id="skill-level" required type="number" min="1" max="100" placeholder="Level %" class="bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
+      <button type="submit" class="bg-limeAccent text-black font-semibold rounded-xl px-4 py-2.5 text-sm hover:bg-limeDim transition">Add Skill</button>
+    </form>
+    <div id="skills-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+  </section>
+
+  <section id="view-tasks" class="hidden flex-col gap-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div><h1 class="text-2xl font-bold text-white">Tasks &amp; Calendar</h1><p class="text-sm text-textMuted">Organize your Assignment, Daily, and Life tasks with due dates.</p></div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="setTaskFilter('all')" id="filter-all" class="task-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-limeAccent text-black">All</button>
+        <button type="button" onclick="setTaskFilter('assignment')" id="filter-assignment" class="task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white">Assignment</button>
+        <button type="button" onclick="setTaskFilter('daily')" id="filter-daily" class="task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white">Daily</button>
+        <button type="button" onclick="setTaskFilter('life')" id="filter-life" class="task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white">Life</button>
+      </div>
+    </div>
+    <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div><h2 id="calendar-month-label" class="text-base font-bold text-white">December 2026</h2><p id="calendar-alert-summary" class="text-xs text-textMuted mt-0.5">Click any date to filter tasks due that day</p></div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-lg bg-bgPanel border border-borderSubtle text-textMuted hover:text-white">&lt;</button>
+          <button type="button" onclick="goToCalendarToday()" class="px-2.5 h-8 rounded-lg bg-bgPanel border border-borderSubtle text-xs font-medium text-limeAccent">Today</button>
+          <button type="button" onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-lg bg-bgPanel border border-borderSubtle text-textMuted hover:text-white">&gt;</button>
         </div>
-
-        <!-- ================= OVERVIEW VIEW ================= -->
-        <section id="view-overview" class="flex flex-col gap-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 fade-up">
-                <div>
-                    <h1 class="text-2xl font-bold text-white tracking-tight">Overview</h1>
-                    <p class="text-xs sm:text-sm text-textMuted mt-0.5">Personal study, financial (RM), skills & task progress</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span class="text-xs px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-textMuted">Last 30 Days</span>
-                    <button type="button" onclick="switchTab('tasks')" class="text-xs px-3 py-1.5 rounded-lg bg-limeAccent text-black font-semibold hover:bg-limeDim transition">+ Quick Task</button>
-                </div>
-            </div>
-
-            <!-- KPI Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="kpi-card bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between fade-up" style="animation-delay:0.05s">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold tracking-wider text-textMuted uppercase">Study Hours</span>
-                        <button type="button" onclick="switchTab('study')" class="w-7 h-7 rounded-full bg-limeAccent text-black flex items-center justify-center font-bold hover:scale-105 transition">+</button>
-                    </div>
-                    <div class="mt-4 flex items-baseline gap-2.5">
-                        <span id="kpi-study-hours" class="text-3xl font-bold text-white">0h</span>
-                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-limeAccent/15 text-limeAccent">Active</span>
-                    </div>
-                </div>
-
-                <div class="kpi-card bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between fade-up" style="animation-delay:0.1s">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold tracking-wider text-textMuted uppercase">Net Balance (RM)</span>
-                        <button type="button" onclick="switchTab('finance')" class="w-7 h-7 rounded-full bg-limeAccent text-black flex items-center justify-center font-bold hover:scale-105 transition">+</button>
-                    </div>
-                    <div class="mt-4 flex items-baseline gap-2.5">
-                        <span id="kpi-balance" class="text-3xl font-bold text-white">RM 0</span>
-                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-limeAccent/15 text-limeAccent">MYR</span>
-                    </div>
-                </div>
-
-                <div class="kpi-card bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between fade-up" style="animation-delay:0.15s">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold tracking-wider text-textMuted uppercase">Avg Skill Level</span>
-                        <button type="button" onclick="switchTab('skills')" class="w-7 h-7 rounded-full bg-limeAccent text-black flex items-center justify-center font-bold hover:scale-105 transition">+</button>
-                    </div>
-                    <div class="mt-4 flex items-baseline gap-2.5">
-                        <span id="kpi-skills-avg" class="text-3xl font-bold text-white">0%</span>
-                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-limeAccent/15 text-limeAccent">Growing</span>
-                    </div>
-                </div>
-
-                <div class="kpi-card bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col justify-between fade-up" style="animation-delay:0.2s">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold tracking-wider text-textMuted uppercase">Tasks Completed</span>
-                        <button type="button" onclick="switchTab('tasks')" class="w-7 h-7 rounded-full bg-limeAccent text-black flex items-center justify-center font-bold hover:scale-105 transition">+</button>
-                    </div>
-                    <div class="mt-4 flex items-baseline gap-2.5">
-                        <span id="kpi-tasks-done" class="text-3xl font-bold text-white">0/0</span>
-                        <span id="kpi-tasks-pct" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-limeAccent/15 text-limeAccent">0%</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Middle Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <div class="lg:col-span-4 bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col fade-up" style="animation-delay:0.25s">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-sm font-semibold text-white">Skills Ledger</h2>
-                        <button type="button" onclick="switchTab('skills')" class="text-xs px-2 py-1 rounded-md bg-bgPanel border border-borderSubtle text-textMuted hover:text-white transition">Manage</button>
-                    </div>
-                    <div id="overview-skills-list" class="flex flex-col gap-3 flex-1"></div>
-                </div>
-
-                <div class="lg:col-span-8 bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col fade-up" style="animation-delay:0.3s">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                        <div>
-                            <h2 id="chart-title" class="text-lg font-bold text-white">Finance Overview (RM)</h2>
-                            <p class="text-xs text-textMuted">Switch category to compare trends</p>
-                        </div>
-                        <div class="flex items-center gap-1 bg-bgPanel p-1 rounded-xl border border-borderSubtle">
-                            <button type="button" onclick="setChartCategory('finance')" id="chart-btn-finance" class="chart-tab px-3 py-1 rounded-lg text-xs font-semibold bg-limeAccent text-black transition">Finance</button>
-                            <button type="button" onclick="setChartCategory('study')" id="chart-btn-study" class="chart-tab px-3 py-1 rounded-lg text-xs font-medium text-textMuted hover:text-white transition">Study</button>
-                            <button type="button" onclick="setChartCategory('skills')" id="chart-btn-skills" class="chart-tab px-3 py-1 rounded-lg text-xs font-medium text-textMuted hover:text-white transition">Skills</button>
-                        </div>
-                    </div>
-                    <div id="bar-chart-container" class="flex items-end justify-between gap-2 sm:gap-3 h-52 pt-4"></div>
-                </div>
-            </div>
-
-            <!-- Bottom Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <div class="lg:col-span-4 bg-limeAccent text-black rounded-2xl p-5 flex flex-col justify-between pulse-glow fade-up" style="animation-delay:0.35s">
-                    <div>
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-black text-limeAccent mb-4">Insights</span>
-                        <p id="insight-text" class="text-lg font-bold leading-snug">
-                            Keep logging your daily study, RM expenses, and skills to unlock personalized focus insights.
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-1.5 mt-6">
-                        <span class="h-2 w-6 rounded-full bg-black"></span>
-                        <span class="h-2 w-2 rounded-full bg-black/40"></span>
-                        <span class="h-2 w-2 rounded-full bg-black/40"></span>
-                        <span class="h-2 w-2 rounded-full bg-black/25"></span>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-8 bg-bgCard border border-borderSubtle rounded-2xl p-5 fade-up" style="animation-delay:0.4s">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-sm font-semibold text-white">Study Consistency Heatmap</h2>
-                        <div class="flex items-center gap-1.5 text-[11px] text-textMuted">
-                            <span>Low</span>
-                            <span class="w-3 h-3 rounded-sm bg-[#1a1d19] border border-borderSubtle"></span>
-                            <span class="w-3 h-3 rounded-sm bg-[#466316]"></span>
-                            <span class="w-3 h-3 rounded-sm bg-[#7acc00]"></span>
-                            <span class="w-3 h-3 rounded-sm bg-limeAccent"></span>
-                            <span>High</span>
-                        </div>
-                    </div>
-                    <div id="heatmap-container" class="flex flex-col gap-1.5 overflow-x-auto pb-1"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= STUDY VIEW ================= -->
-        <section id="view-study" class="hidden flex-col gap-6">
-            <div>
-                <h1 class="text-2xl font-bold text-white">Study Tracker</h1>
-                <p class="text-sm text-textMuted">Log your study sessions, subjects, and hours.</p>
-            </div>
-            <form onsubmit="addStudyEntry(event)" class="bg-bgCard border border-borderSubtle rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-4 gap-3">
-                <input id="study-subject" required type="text" placeholder="Subject (e.g. Calculus)" class="sm:col-span-2 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                <input id="study-hours" required type="number" step="0.5" min="0.5" placeholder="Hours" class="bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                <button type="submit" class="bg-limeAccent text-black font-semibold rounded-xl px-4 py-2.5 text-sm hover:bg-limeDim transition">Add Session</button>
-            </form>
-            <div id="study-list" class="flex flex-col gap-3"></div>
-        </section>
-
-        <!-- ================= FINANCE VIEW (RM) ================= -->
-        <section id="view-finance" class="hidden flex-col gap-6">
-            <div>
-                <h1 class="text-2xl font-bold text-white">Finance Tracker (RM)</h1>
-                <p class="text-sm text-textMuted">Track your income and expenses in Malaysian Ringgit (MYR).</p>
-            </div>
-            <form onsubmit="addFinanceEntry(event)" class="bg-bgCard border border-borderSubtle rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-5 gap-3">
-                <input id="finance-desc" required type="text" placeholder="Description (e.g. Allowance)" class="sm:col-span-2 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                <input id="finance-amount" required type="number" step="0.01" min="0.01" placeholder="Amount (RM)" class="bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                <select id="finance-type" class="bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                    <option value="income">Income (+)</option>
-                    <option value="expense">Expense (-)</option>
-                </select>
-                <button type="submit" class="bg-limeAccent text-black font-semibold rounded-xl px-4 py-2.5 text-sm hover:bg-limeDim transition">Add Entry</button>
-            </form>
-            <div id="finance-list" class="flex flex-col gap-3"></div>
-        </section>
-
-        <!-- ================= SKILLS VIEW ================= -->
-        <section id="view-skills" class="hidden flex-col gap-6">
-            <div>
-                <h1 class="text-2xl font-bold text-white">Skills Mastery</h1>
-                <p class="text-sm text-textMuted">Monitor and level up your skills (0–100%).</p>
-            </div>
-            <form onsubmit="addSkillEntry(event)" class="bg-bgCard border border-borderSubtle rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-4 gap-3">
-                <input id="skill-name" required type="text" placeholder="Skill name (e.g. Python)" class="sm:col-span-2 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                <input id="skill-level" required type="number" min="1" max="100" placeholder="Level %" class="bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                <button type="submit" class="bg-limeAccent text-black font-semibold rounded-xl px-4 py-2.5 text-sm hover:bg-limeDim transition">Add Skill</button>
-            </form>
-            <div id="skills-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        </section>
-
-        <!-- ================= TASKS VIEW ================= -->
-        <section id="view-tasks" class="hidden flex-col gap-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h1 class="text-2xl font-bold text-white">Tasks &amp; Calendar</h1>
-                    <p class="text-sm text-textMuted">Organize your Assignment, Daily, and Life tasks with due dates.</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="setTaskFilter('all')" id="filter-all" class="task-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-limeAccent text-black">All</button>
-                    <button type="button" onclick="setTaskFilter('assignment')" id="filter-assignment" class="task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white">Assignment</button>
-                    <button type="button" onclick="setTaskFilter('daily')" id="filter-daily" class="task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white">Daily</button>
-                    <button type="button" onclick="setTaskFilter('life')" id="filter-life" class="task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white">Life</button>
-                </div>
-            </div>
-
-            <!-- Interactive Alert Calendar -->
-            <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-4">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h2 id="calendar-month-label" class="text-base font-bold text-white">December 2026</h2>
-                        <p id="calendar-alert-summary" class="text-xs text-textMuted mt-0.5">Click any date to filter tasks due that day</p>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-lg bg-bgPanel border border-borderSubtle text-textMuted hover:text-white hover:border-limeAccent/40 transition">&lt;</button>
-                        <button type="button" onclick="goToCalendarToday()" class="px-2.5 h-8 rounded-lg bg-bgPanel border border-borderSubtle text-xs font-medium text-limeAccent hover:border-limeAccent/40 transition">Today</button>
-                        <button type="button" onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-lg bg-bgPanel border border-borderSubtle text-textMuted hover:text-white hover:border-limeAccent/40 transition">&gt;</button>
-                    </div>
-                </div>
-                <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-textMuted uppercase">
-                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-                </div>
-                <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-borderSubtle text-[11px] text-textMuted">
-                    <div class="flex items-center gap-3">
-                        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-400"></span> Overdue</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-limeAccent"></span> Upcoming / Due</span>
-                    </div>
-                    <button type="button" id="clear-date-filter-btn" onclick="selectCalendarDate('')" class="hidden text-limeAccent hover:underline font-medium">Clear Date Filter</button>
-                </div>
-            </div>
-
-            <!-- Add Task Form (with Due Date) -->
-            <form onsubmit="addTaskEntry(event)" class="bg-bgCard border border-borderSubtle rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3">
-                <input id="task-title" required type="text" placeholder="Task title..." class="sm:col-span-5 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                <select id="task-category" class="sm:col-span-2 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                    <option value="assignment">Assignment</option>
-                    <option value="daily">Daily</option>
-                    <option value="life">Life</option>
-                </select>
-                <input id="task-due" type="date" class="sm:col-span-3 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
-                <button type="submit" class="sm:col-span-2 bg-limeAccent text-black font-semibold rounded-xl px-4 py-2.5 text-sm hover:bg-limeDim transition">Add Task</button>
-            </form>
-
-            <div id="tasks-list" class="flex flex-col gap-3"></div>
-        </section>
-
-        <!-- ================= AI LAB VIEW ================= -->
-        <section id="view-ailab" class="hidden flex-col gap-6">
-            <div>
-                <h1 class="text-2xl font-bold text-white">AI Lab — Learn From Zero</h1>
-                <p class="text-sm text-textMuted">Start with plain-English basics, then practice with the live neuron lab.</p>
-            </div>
-
-            <!-- AI Basics -->
-            <div class="bg-bgCard border border-limeAccent/30 rounded-2xl p-5 flex flex-col gap-5">
-                <div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-limeAccent">Start Here • No Coding Needed</span>
-                    <h2 class="text-xl font-bold text-white mt-0.5">AI Basics for Complete Beginners</h2>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-4 flex flex-col gap-2">
-                        <h3 class="text-sm font-bold text-white">1. What Is AI, Really?</h3>
-                        <p class="text-xs text-textMuted leading-relaxed">
-                            A <strong class="text-white">normal program</strong> is like a strict recipe: humans write every rule by hand.
-                            <strong class="text-limeAccent">AI</strong> is different—you give the computer lots of examples (like 10,000 cat &amp; dog photos), and it <strong class="text-white">figures out the rules by itself</strong>.
-                        </p>
-                    </div>
-                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-4 flex flex-col gap-2">
-                        <h3 class="text-sm font-bold text-white">2. How Does AI Learn? (The Guessing Game)</h3>
-                        <ol class="text-xs text-textMuted leading-relaxed list-decimal list-inside flex flex-col gap-1">
-                            <li><strong class="text-white">Guess:</strong> Look at an example and make a random guess.</li>
-                            <li><strong class="text-white">Check:</strong> Compare the guess to the right answer (measure the <em>loss</em>).</li>
-                            <li><strong class="text-white">Adjust:</strong> Slightly tweak its internal numbers (<em>weights</em>).</li>
-                            <li><strong class="text-white">Repeat:</strong> Do it thousands of times until it gets super accurate.</li>
-                        </ol>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
-                        <p class="text-xs font-bold text-limeAccent">Data</p>
-                        <p class="text-[11px] text-textMuted mt-1">The examples AI studies from (text, photos, numbers).</p>
-                    </div>
-                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
-                        <p class="text-xs font-bold text-limeAccent">Model / Weights</p>
-                        <p class="text-[11px] text-textMuted mt-1">The AI's brain—just dials it tunes during training.</p>
-                    </div>
-                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
-                        <p class="text-xs font-bold text-limeAccent">Training</p>
-                        <p class="text-[11px] text-textMuted mt-1">The practice loop of guessing, checking, and improving.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Interactive Live Neuron Lab -->
-            <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-4">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-lg font-bold text-white">Live Single-Neuron Lab</h2>
-                        <p class="text-xs text-textMuted">Teach a tiny AI to learn the rule <code class="text-limeAccent">y = 2x + 1</code> from scratch.</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="trainNeuron(20)" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-limeAccent text-black hover:bg-limeDim transition">Train +20 Steps</button>
-                        <button type="button" onclick="resetNeuron()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-bgPanel border border-borderSubtle text-textMuted hover:text-white transition">Reset</button>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
-                        <p class="text-[11px] text-textMuted uppercase">Steps Trained</p>
-                        <p id="ai-steps" class="text-xl font-bold text-white mt-1">0</p>
-                    </div>
-                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
-                        <p class="text-[11px] text-textMuted uppercase">Weight (goal: 2.00)</p>
-                        <p id="ai-weight" class="text-xl font-bold text-limeAccent mt-1">0.10</p>
-                    </div>
-                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
-                        <p class="text-[11px] text-textMuted uppercase">Bias (goal: 1.00)</p>
-                        <p id="ai-bias" class="text-xl font-bold text-limeAccent mt-1">0.00</p>
-                    </div>
-                    <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5">
-                        <p class="text-[11px] text-textMuted uppercase">Error (Loss)</p>
-                        <p id="ai-loss" class="text-xl font-bold text-white mt-1">—</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <script>
-        const STORAGE_KEY = 'lifeos_dashboard_v1';
-
-        const defaultState = {
-            profile: { name: 'LifeOS', role: 'Personal Dashboard', avatar: 'L', media: '', mediaType: '' },
-            study: [
-                { id: 1, subject: 'Math & Logic', hours: 2.5 },
-                { id: 2, subject: 'AI Fundamentals', hours: 1.5 }
-            ],
-            finance: [
-                { id: 1, desc: 'Monthly Allowance', amount: 1200, type: 'income' },
-                { id: 2, desc: 'Food & Transport', amount: 320, type: 'expense' }
-            ],
-            skills: [
-                { id: 1, name: 'HTML & CSS', level: 45 },
-                { id: 2, name: 'JavaScript', level: 30 },
-                { id: 3, name: 'AI Basics', level: 20 }
-            ],
-            tasks: [
-                { id: 1, title: 'Explore the AI Lab tab', category: 'daily', due: formatDateISO(new Date()), done: false },
-                { id: 2, title: 'Backup dashboard via Export', category: 'life', due: '', done: false }
-            ]
-        };
-
-        let state = loadState();
-        let activeTab = 'overview';
-        let currentChart = 'finance';
-        let taskFilter = 'all';
-        let tempProfileMedia = '';
-        let tempProfileMediaType = '';
-
-        // Calendar state
-        let calYear = new Date().getFullYear();
-        let calMonth = new Date().getMonth();
-        let selectedCalDate = '';
-
-        // Neuron lab state
-        let neuron = { w: 0.1, b: 0.0, steps: 0 };
-
-        function formatDateISO(date) {
-            const y = date.getFullYear();
-            const m = String(date.getMonth() + 1).padStart(2, '0');
-            const d = String(date.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return JSON.parse(JSON.stringify(defaultState));
-                const parsed = JSON.parse(raw);
-                return {
-                    profile: parsed.profile || defaultState.profile,
-                    study: Array.isArray(parsed.study) ? parsed.study : [],
-                    finance: Array.isArray(parsed.finance) ? parsed.finance : [],
-                    skills: Array.isArray(parsed.skills) ? parsed.skills : [],
-                    tasks: Array.isArray(parsed.tasks) ? parsed.tasks : []
-                };
-            } catch (e) {
-                return JSON.parse(JSON.stringify(defaultState));
-            }
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                showToast('Storage full! Try a smaller profile image/video.');
-            }
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-text').textContent = msg;
-            toast.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
-        }
-
-        function switchTab(tab) {
-            activeTab = tab;
-            ['overview', 'study', 'finance', 'skills', 'tasks', 'ailab'].forEach(t => {
-                const view = document.getElementById('view-' + t);
-                const btn = document.getElementById('nav-' + t);
-                if (t === tab) {
-                    view.classList.remove('hidden');
-                    view.classList.add('flex');
-                    btn.className = 'nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-limeAccent/10 text-limeAccent border border-limeAccent/30 shrink-0';
-                } else {
-                    view.classList.add('hidden');
-                    view.classList.remove('flex');
-                    btn.className = 'nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0';
-                }
-            });
-            renderAll();
-        }
-
-        // ---- PROFILE ----
-        function renderProfile() {
-            const p = state.profile;
-            document.getElementById('profile-name').textContent = p.name || 'LifeOS';
-            document.getElementById('profile-role').textContent = p.role || 'Personal Dashboard';
-            const avatarEl = document.getElementById('profile-avatar');
-            if (p.media && p.mediaType === 'video') {
-                avatarEl.innerHTML = `<video src="${p.media}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
-            } else if (p.media && p.mediaType === 'image') {
-                avatarEl.innerHTML = `<img src="${p.media}" alt="Avatar" class="w-full h-full object-cover">`;
-            } else {
-                avatarEl.textContent = (p.avatar || 'L').toUpperCase();
-            }
-        }
-
-        function openProfileModal() {
-            document.getElementById('input-profile-name').value = state.profile.name || '';
-            document.getElementById('input-profile-role').value = state.profile.role || '';
-            document.getElementById('input-profile-avatar').value = state.profile.avatar || 'L';
-            tempProfileMedia = state.profile.media || '';
-            tempProfileMediaType = state.profile.mediaType || '';
-            updateMediaPreview();
-            const modal = document.getElementById('profile-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeProfileModal() {
-            const modal = document.getElementById('profile-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function handleProfileMediaUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                tempProfileMedia = e.target.result;
-                tempProfileMediaType = file.type.startsWith('video/') ? 'video' : 'image';
-                updateMediaPreview();
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function clearProfileMedia() {
-            tempProfileMedia = '';
-            tempProfileMediaType = '';
-            document.getElementById('input-profile-media').value = '';
-            updateMediaPreview();
-        }
-
-        function updateMediaPreview() {
-            const box = document.getElementById('profile-media-preview');
-            if (tempProfileMedia && tempProfileMediaType === 'video') {
-                box.innerHTML = `<video src="${tempProfileMedia}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
-            } else if (tempProfileMedia && tempProfileMediaType === 'image') {
-                box.innerHTML = `<img src="${tempProfileMedia}" class="w-full h-full object-cover">`;
-            } else {
-                box.textContent = 'None';
-            }
-        }
-
-        function saveProfile(e) {
-            e.preventDefault();
-            state.profile = {
-                name: document.getElementById('input-profile-name').value.trim(),
-                role: document.getElementById('input-profile-role').value.trim(),
-                avatar: document.getElementById('input-profile-avatar').value.trim().toUpperCase() || 'L',
-                media: tempProfileMedia,
-                mediaType: tempProfileMediaType
-            };
-            saveState();
-            renderProfile();
-            closeProfileModal();
-            showToast('Profile saved!');
-        }
-
-        // ---- STUDY ----
-        function addStudyEntry(e) {
-            e.preventDefault();
-            const subject = document.getElementById('study-subject').value.trim();
-            const hours = parseFloat(document.getElementById('study-hours').value);
-            if (!subject || isNaN(hours)) return;
-            state.study.unshift({ id: Date.now(), subject, hours });
-            document.getElementById('study-subject').value = '';
-            document.getElementById('study-hours').value = '';
-            saveState();
-            renderAll();
-            showToast('Study session added!');
-        }
-
-        function deleteStudyEntry(id) {
-            state.study = state.study.filter(s => s.id !== id);
-            saveState();
-            renderAll();
-        }
-
-        function renderStudy() {
-            const list = document.getElementById('study-list');
-            if (!state.study.length) {
-                list.innerHTML = '<p class="text-sm text-textMuted">No study sessions yet. Add one above!</p>';
-                return;
-            }
-            list.innerHTML = state.study.map(s => `
-                <div class="bg-bgCard border border-borderSubtle rounded-xl px-4 py-3 flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-semibold text-white">${escapeHtml(s.subject)}</p>
-                        <p class="text-xs text-limeAccent">${s.hours} hours</p>
-                    </div>
-                    <button type="button" onclick="deleteStudyEntry(${s.id})" class="text-xs text-textMuted hover:text-red-400 transition">Delete</button>
-                </div>
-            `).join('');
-        }
-
-        // ---- FINANCE (RM) ----
-        function addFinanceEntry(e) {
-            e.preventDefault();
-            const desc = document.getElementById('finance-desc').value.trim();
-            const amount = parseFloat(document.getElementById('finance-amount').value);
-            const type = document.getElementById('finance-type').value;
-            if (!desc || isNaN(amount)) return;
-            state.finance.unshift({ id: Date.now(), desc, amount, type });
-            document.getElementById('finance-desc').value = '';
-            document.getElementById('finance-amount').value = '';
-            saveState();
-            renderAll();
-            showToast('Finance entry added!');
-        }
-
-        function deleteFinanceEntry(id) {
-            state.finance = state.finance.filter(f => f.id !== id);
-            saveState();
-            renderAll();
-        }
-
-        function renderFinance() {
-            const list = document.getElementById('finance-list');
-            if (!state.finance.length) {
-                list.innerHTML = '<p class="text-sm text-textMuted">No finance entries yet. Add one above!</p>';
-                return;
-            }
-            list.innerHTML = state.finance.map(f => `
-                <div class="bg-bgCard border border-borderSubtle rounded-xl px-4 py-3 flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-semibold text-white">${escapeHtml(f.desc)}</p>
-                        <p class="text-xs ${f.type === 'income' ? 'text-limeAccent' : 'text-red-400'}">
-                            ${f.type === 'income' ? '+' : '-'} RM ${Number(f.amount).toFixed(2)}
-                        </p>
-                    </div>
-                    <button type="button" onclick="deleteFinanceEntry(${f.id})" class="text-xs text-textMuted hover:text-red-400 transition">Delete</button>
-                </div>
-            `).join('');
-        }
-
-        // ---- SKILLS ----
-        function addSkillEntry(e) {
-            e.preventDefault();
-            const name = document.getElementById('skill-name').value.trim();
-            const level = Math.min(100, Math.max(1, parseInt(document.getElementById('skill-level').value, 10)));
-            if (!name || isNaN(level)) return;
-            state.skills.push({ id: Date.now(), name, level });
-            document.getElementById('skill-name').value = '';
-            document.getElementById('skill-level').value = '';
-            saveState();
-            renderAll();
-            showToast('Skill added!');
-        }
-
-        function levelUpSkill(id) {
-            const skill = state.skills.find(s => s.id === id);
-            if (!skill) return;
-            skill.level = Math.min(100, skill.level + 5);
-            saveState();
-            renderAll();
-            showToast(`${skill.name} leveled up to ${skill.level}%!`);
-        }
-
-        function deleteSkillEntry(id) {
-            state.skills = state.skills.filter(s => s.id !== id);
-            saveState();
-            renderAll();
-        }
-
-        function renderSkills() {
-            const list = document.getElementById('skills-list');
-            const overviewList = document.getElementById('overview-skills-list');
-            if (!state.skills.length) {
-                list.innerHTML = '<p class="text-sm text-textMuted">No skills yet. Add one above!</p>';
-                overviewList.innerHTML = '<p class="text-xs text-textMuted">Add skills in the Skills tab.</p>';
-                return;
-            }
-            list.innerHTML = state.skills.map(s => `
-                <div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-col gap-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-sm font-semibold text-white">${escapeHtml(s.name)}</span>
-                        <span class="text-xs font-bold text-limeAccent">${s.level}%</span>
-                    </div>
-                    <div class="w-full h-2 rounded-full bg-bgPanel overflow-hidden">
-                        <div class="h-full bg-limeAccent rounded-full transition-all" style="width:${s.level}%"></div>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <button type="button" onclick="levelUpSkill(${s.id})" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-limeAccent/15 text-limeAccent hover:bg-limeAccent hover:text-black transition">+5% Level Up</button>
-                        <button type="button" onclick="deleteSkillEntry(${s.id})" class="text-xs text-textMuted hover:text-red-400 transition">Delete</button>
-                    </div>
-                </div>
-            `).join('');
-
-            overviewList.innerHTML = state.skills.slice(0, 5).map(s => `
-                <div class="flex flex-col gap-1.5">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="text-white font-medium truncate">${escapeHtml(s.name)}</span>
-                        <span class="text-limeAccent font-semibold">${s.level}%</span>
-                    </div>
-                    <div class="w-full h-1.5 rounded-full bg-bgPanel overflow-hidden">
-                        <div class="h-full bg-limeAccent rounded-full" style="width:${s.level}%"></div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // ---- TASKS & CALENDAR ----
-        function changeCalendarMonth(delta) {
-            calMonth += delta;
-            if (calMonth < 0) { calMonth = 11; calYear--; }
-            if (calMonth > 11) { calMonth = 0; calYear++; }
-            renderCalendar();
-        }
-
-        function goToCalendarToday() {
-            const now = new Date();
-            calYear = now.getFullYear();
-            calMonth = now.getMonth();
-            selectedCalDate = formatDateISO(now);
-            renderCalendar();
-            renderTasks();
-        }
-
-        function selectCalendarDate(dateStr) {
-            selectedCalDate = selectedCalDate === dateStr ? '' : dateStr;
-            renderCalendar();
-            renderTasks();
-        }
-
-        function renderCalendar() {
-            const label = document.getElementById('calendar-month-label');
-            const grid = document.getElementById('calendar-grid');
-            const summary = document.getElementById('calendar-alert-summary');
-            const clearBtn = document.getElementById('clear-date-filter-btn');
-            if (!label || !grid) return;
-
-            const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-            label.textContent = `${monthNames[calMonth]} ${calYear}`;
-
-            const todayStr = formatDateISO(new Date());
-            const firstDay = new Date(calYear, calMonth, 1).getDay();
-            const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-
-            const overdueCount = state.tasks.filter(t => !t.done && t.due && t.due < todayStr).length;
-            const dueTodayCount = state.tasks.filter(t => !t.done && t.due === todayStr).length;
-
-            if (selectedCalDate) {
-                summary.textContent = `Showing tasks due on ${selectedCalDate}`;
-                clearBtn.classList.remove('hidden');
-            } else if (overdueCount > 0 || dueTodayCount > 0) {
-                summary.innerHTML = `<span class="text-red-400 font-semibold">${overdueCount} overdue</span> • <span class="text-limeAccent font-semibold">${dueTodayCount} due today</span>`;
-                clearBtn.classList.add('hidden');
-            } else {
-                summary.textContent = 'All caught up! Click any date to filter tasks.';
-                clearBtn.classList.add('hidden');
-            }
-
-            let html = '';
-            for (let i = 0; i < firstDay; i++) {
-                html += `<div class="h-10 rounded-lg"></div>`;
-            }
-
-            for (let d = 1; d <= daysInMonth; d++) {
-                const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                const dayTasks = state.tasks.filter(t => t.due === dateStr && !t.done);
-                const hasOverdue = dayTasks.length > 0 && dateStr < todayStr;
-                const isToday = dateStr === todayStr;
-                const isSelected = dateStr === selectedCalDate;
-
-                let cls = 'h-10 rounded-lg flex flex-col items-center justify-center text-xs font-medium transition relative border ';
-                if (isSelected) {
-                    cls += 'bg-limeAccent text-black border-limeAccent font-bold';
-                } else if (isToday) {
-                    cls += 'bg-limeAccent/15 text-limeAccent border-limeAccent/50 font-bold';
-                } else {
-                    cls += 'bg-bgPanel text-gray-200 border-borderSubtle hover:border-limeAccent/40';
-                }
-
-                let dot = '';
-                if (dayTasks.length > 0) {
-                    const dotColor = hasOverdue ? 'bg-red-400' : (isSelected ? 'bg-black' : 'bg-limeAccent');
-                    dot = `<span class="w-1.5 h-1.5 rounded-full ${dotColor} mt-0.5"></span>`;
-                }
-
-                html += `<button type="button" onclick="selectCalendarDate('${dateStr}')" class="${cls}"><span>${d}</span>${dot}</button>`;
-            }
-            grid.innerHTML = html;
-        }
-
-        function setTaskFilter(filter) {
-            taskFilter = filter;
-            ['all', 'assignment', 'daily', 'life'].forEach(f => {
-                const btn = document.getElementById('filter-' + f);
-                btn.className = f === filter
-                    ? 'task-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-limeAccent text-black'
-                    : 'task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white';
-            });
-            renderTasks();
-        }
-
-        function addTaskEntry(e) {
-            e.preventDefault();
-            const titleEl = document.getElementById('task-title');
-            const categoryEl = document.getElementById('task-category');
-            const dueEl = document.getElementById('task-due');
-            const title = titleEl.value.trim();
-            if (!title) return;
-            state.tasks.unshift({
-                id: Date.now(),
-                title,
-                category: categoryEl.value,
-                due: dueEl.value || '',
-                done: false
-            });
-            titleEl.value = '';
-            dueEl.value = '';
-            saveState();
-            renderAll();
-            showToast('Task added!');
-        }
-
-        function toggleTask(id) {
-            const task = state.tasks.find(t => t.id === id);
-            if (!task) return;
-            task.done = !task.done;
-            saveState();
-            renderAll();
-        }
-
-        function deleteTask(id) {
-            state.tasks = state.tasks.filter(t => t.id !== id);
-            saveState();
-            renderAll();
-        }
-
-        function renderTasks() {
-            renderCalendar();
-            const list = document.getElementById('tasks-list');
-            const todayStr = formatDateISO(new Date());
-            let filtered = taskFilter === 'all' ? state.tasks : state.tasks.filter(t => t.category === taskFilter);
-            if (selectedCalDate) {
-                filtered = filtered.filter(t => t.due === selectedCalDate);
-            }
-            if (!filtered.length) {
-                list.innerHTML = '<p class="text-sm text-textMuted">No tasks match this filter yet.</p>';
-                return;
-            }
-            list.innerHTML = filtered.map(t => {
-                let badge = '';
-                if (!t.done && t.due) {
-                    if (t.due < todayStr) badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">Overdue • ${t.due}</span>`;
-                    else if (t.due === todayStr) badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-limeAccent/20 text-limeAccent">Due Today</span>`;
-                    else badge = `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-bgPanel text-textMuted border border-borderSubtle">Due ${t.due}</span>`;
-                }
-                return `
-                    <div class="bg-bgCard border border-borderSubtle rounded-xl px-4 py-3 flex items-center justify-between gap-3">
-                        <button type="button" onclick="toggleTask(${t.id})" class="flex items-center gap-3 text-left flex-1 min-w-0">
-                            <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${t.done ? 'bg-limeAccent border-limeAccent text-black font-bold' : 'border-borderSubtle'}">
-                                ${t.done ? '✓' : ''}
-                            </span>
-                            <div class="min-w-0">
-                                <p class="text-sm font-medium truncate ${t.done ? 'line-through text-textMuted' : 'text-white'}">${escapeHtml(t.title)}</p>
-                                <div class="flex flex-wrap items-center gap-2 mt-1">
-                                    <span class="text-[10px] uppercase tracking-wider text-limeAccent">${escapeHtml(t.category)}</span>
-                                    ${badge}
-                                </div>
-                            </div>
-                        </button>
-                        <button type="button" onclick="deleteTask(${t.id})" class="text-xs text-textMuted hover:text-red-400 transition shrink-0">Delete</button>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // ---- OVERVIEW KPIs, CHART & HEATMAP ----
-        function setChartCategory(cat) {
-            currentChart = cat;
-            ['finance', 'study', 'skills'].forEach(c => {
-                const btn = document.getElementById('chart-btn-' + c);
-                btn.className = c === cat
-                    ? 'chart-tab px-3 py-1 rounded-lg text-xs font-semibold bg-limeAccent text-black transition'
-                    : 'chart-tab px-3 py-1 rounded-lg text-xs font-medium text-textMuted hover:text-white transition';
-            });
-            renderChart();
-        }
-
-        function renderChart() {
-            const titleEl = document.getElementById('chart-title');
-            const container = document.getElementById('bar-chart-container');
-            let items = [];
-            if (currentChart === 'finance') {
-                titleEl.textContent = 'Finance Overview (RM)';
-                const income = state.finance.filter(f => f.type === 'income').reduce((a, b) => a + Number(b.amount), 0);
-                const expense = state.finance.filter(f => f.type === 'expense').reduce((a, b) => a + Number(b.amount), 0);
-                items = [
-                    { label: 'Income', value: income },
-                    { label: 'Expense', value: expense },
-                    { label: 'Balance', value: Math.max(0, income - expense) }
-                ];
-            } else if (currentChart === 'study') {
-                titleEl.textContent = 'Study Hours by Subject';
-                items = state.study.slice(0, 6).map(s => ({ label: s.subject.slice(0, 8), value: Number(s.hours) }));
-            } else {
-                titleEl.textContent = 'Skills Level (%)';
-                items = state.skills.slice(0, 6).map(s => ({ label: s.name.slice(0, 8), value: Number(s.level) }));
-            }
-            if (!items.length) {
-                container.innerHTML = '<p class="text-xs text-textMuted m-auto">No data yet for this category.</p>';
-                return;
-            }
-            const maxVal = Math.max(...items.map(i => i.value), 1);
-            container.innerHTML = items.map((item, idx) => {
-                const pct = Math.max(8, Math.round((item.value / maxVal) * 100));
-                return `
-                    <div class="flex-1 flex flex-col items-center justify-end h-full gap-2">
-                        <span class="text-[11px] font-semibold text-white">${item.value}</span>
-                        <div class="w-full max-w-[60px] rounded-t-xl bg-limeAccent bar-animate" style="height:${pct}%; animation-delay:${idx * 0.06}s"></div>
-                        <span class="text-[10px] text-textMuted truncate max-w-[64px]">${escapeHtml(item.label)}</span>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function renderHeatmap() {
-            const container = document.getElementById('heatmap-container');
-            const colors = ['bg-[#1a1d19] border border-borderSubtle', 'bg-[#466316]', 'bg-[#7acc00]', 'bg-limeAccent'];
-            let html = '';
-            for (let row = 0; row < 4; row++) {
-                html += '<div class="flex gap-1.5">';
-                for (let col = 0; col < 14; col++) {
-                    const seed = (row * 14 + col + state.study.length + state.tasks.filter(t => t.done).length) % 4;
-                    html += `<span class="w-4 h-4 rounded-sm ${colors[seed]} shrink-0"></span>`;
-                }
-                html += '</div>';
-            }
-            container.innerHTML = html;
-        }
-
-        function renderOverview() {
-            const totalStudy = state.study.reduce((sum, s) => sum + Number(s.hours), 0);
-            const income = state.finance.filter(f => f.type === 'income').reduce((a, b) => a + Number(b.amount), 0);
-            const expense = state.finance.filter(f => f.type === 'expense').reduce((a, b) => a + Number(b.amount), 0);
-            const balance = income - expense;
-            const avgSkill = state.skills.length
-                ? Math.round(state.skills.reduce((a, b) => a + Number(b.level), 0) / state.skills.length)
-                : 0;
-            const doneTasks = state.tasks.filter(t => t.done).length;
-            const totalTasks = state.tasks.length;
-            const pctTasks = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
-
-            document.getElementById('kpi-study-hours').textContent = `${totalStudy}h`;
-            document.getElementById('kpi-balance').textContent = `RM ${balance.toFixed(0)}`;
-            document.getElementById('kpi-skills-avg').textContent = `${avgSkill}%`;
-            document.getElementById('kpi-tasks-done').textContent = `${doneTasks}/${totalTasks}`;
-            document.getElementById('kpi-tasks-pct').textContent = `${pctTasks}%`;
-
-            document.getElementById('insight-text').textContent =
-                `You've logged ${totalStudy}h of study, completed ${doneTasks}/${totalTasks} tasks (${pctTasks}%), and hold a net balance of RM ${balance.toFixed(2)}.`;
-            renderChart();
-            renderHeatmap();
-        }
-
-        // ---- AI LAB NEURON ----
-        function updateNeuronUI(lossText) {
-            document.getElementById('ai-steps').textContent = neuron.steps;
-            document.getElementById('ai-weight').textContent = neuron.w.toFixed(2);
-            document.getElementById('ai-bias').textContent = neuron.b.toFixed(2);
-            if (lossText !== undefined) document.getElementById('ai-loss').textContent = lossText;
-        }
-
-        function trainNeuron(iterations) {
-            const xs = [1, 2, 3, 4];
-            const ys = [3, 5, 7, 9];
-            const lr = 0.05;
-            let loss = 0;
-            for (let i = 0; i < iterations; i++) {
-                let dw = 0, db = 0;
-                loss = 0;
-                for (let j = 0; j < xs.length; j++) {
-                    const pred = neuron.w * xs[j] + neuron.b;
-                    const err = pred - ys[j];
-                    loss += err * err;
-                    dw += (2 / xs.length) * err * xs[j];
-                    db += (2 / xs.length) * err;
-                }
-                loss /= xs.length;
-                neuron.w -= lr * dw;
-                neuron.b -= lr * db;
-                neuron.steps++;
-            }
-            updateNeuronUI(loss.toFixed(4));
-        }
-
-        function resetNeuron() {
-            neuron = { w: 0.1, b: 0.0, steps: 0 };
-            updateNeuronUI('—');
-        }
-
-        // ---- BACKUP ----
-        function exportData() {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'lifeos-backup.json';
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Backup exported!');
-        }
-
-        function importData(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    state = {
-                        profile: imported.profile || defaultState.profile,
-                        study: Array.isArray(imported.study) ? imported.study : [],
-                        finance: Array.isArray(imported.finance) ? imported.finance : [],
-                        skills: Array.isArray(imported.skills) ? imported.skills : [],
-                        tasks: Array.isArray(imported.tasks) ? imported.tasks : []
-                    };
-                    saveState();
-                    renderAll();
-                    showToast('Backup imported!');
-                } catch (err) {
-                    showToast('Invalid JSON backup file.');
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[m]));
-        }
-
-        function renderAll() {
-            renderProfile();
-            renderOverview();
-            renderStudy();
-            renderFinance();
-            renderSkills();
-            renderTasks();
-        }
-
-        renderAll();
-        updateNeuronUI('—');
-    </script>
+      </div>
+      <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-textMuted uppercase"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-borderSubtle text-[11px] text-textMuted">
+        <div class="flex items-center gap-3"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-400"></span>Overdue</span><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-limeAccent"></span>Upcoming / Due</span></div>
+        <button type="button" id="clear-date-filter-btn" onclick="selectCalendarDate('')" class="hidden text-limeAccent hover:underline font-medium">Clear Date Filter</button>
+      </div>
+    </div>
+    <form onsubmit="addTaskEntry(event)" class="bg-bgCard border border-borderSubtle rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3">
+      <input id="task-title" required type="text" placeholder="Task title..." class="sm:col-span-5 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
+      <select id="task-category" class="sm:col-span-2 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent"><option value="assignment">Assignment</option><option value="daily">Daily</option><option value="life">Life</option></select>
+      <input id="task-due" type="date" class="sm:col-span-3 bg-bgPanel border border-borderSubtle rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeAccent">
+      <button type="submit" class="sm:col-span-2 bg-limeAccent text-black font-semibold rounded-xl px-4 py-2.5 text-sm hover:bg-limeDim transition">Add Task</button>
+    </form>
+    <div id="tasks-list" class="flex flex-col gap-3"></div>
+  </section>
+
+  <section id="view-ailab" class="hidden flex-col gap-6">
+    <div><h1 class="text-2xl font-bold text-white">AI Lab — Learn From Zero</h1><p class="text-sm text-textMuted">Start with plain-English basics, then practice with the live neuron lab.</p></div>
+    <div class="bg-bgCard border border-limeAccent/30 rounded-2xl p-5 flex flex-col gap-5">
+      <div><span class="text-[11px] font-bold uppercase tracking-wider text-limeAccent">Start Here • No Coding Needed</span><h2 class="text-xl font-bold text-white mt-0.5">AI Basics for Complete Beginners</h2></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-bgPanel border border-borderSubtle rounded-xl p-4"><h3 class="text-sm font-bold text-white">1. What Is AI, Really?</h3><p class="text-xs text-textMuted mt-1 leading-relaxed">A normal program follows strict hand-written rules. <strong class="text-limeAccent">AI</strong> studies examples and figures out the rules by itself.</p></div>
+        <div class="bg-bgPanel border border-borderSubtle rounded-xl p-4"><h3 class="text-sm font-bold text-white">2. How Does AI Learn?</h3><ol class="text-xs text-textMuted mt-1 list-decimal list-inside space-y-1"><li><strong class="text-white">Guess</strong> randomly</li><li><strong class="text-white">Check</strong> the error (loss)</li><li><strong class="text-white">Adjust</strong> its weights</li><li><strong class="text-white">Repeat</strong> until accurate</li></ol></div>
+      </div>
+    </div>
+    <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><h2 class="text-lg font-bold text-white">Live Single-Neuron Lab</h2><p class="text-xs text-textMuted">Teach a tiny AI to learn <code class="text-limeAccent">y = 2x + 1</code>.</p></div>
+        <div class="flex items-center gap-2"><button type="button" onclick="trainNeuron(20)" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-limeAccent text-black">Train +20 Steps</button><button type="button" onclick="resetNeuron()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-bgPanel border border-borderSubtle text-textMuted">Reset</button></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5"><p class="text-[11px] text-textMuted uppercase">Steps</p><p id="ai-steps" class="text-xl font-bold text-white mt-1">0</p></div>
+        <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5"><p class="text-[11px] text-textMuted uppercase">Weight (goal 2.00)</p><p id="ai-weight" class="text-xl font-bold text-limeAccent mt-1">0.10</p></div>
+        <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5"><p class="text-[11px] text-textMuted uppercase">Bias (goal 1.00)</p><p id="ai-bias" class="text-xl font-bold text-limeAccent mt-1">0.00</p></div>
+        <div class="bg-bgPanel border border-borderSubtle rounded-xl p-3.5"><p class="text-[11px] text-textMuted uppercase">Error (Loss)</p><p id="ai-loss" class="text-xl font-bold text-white mt-1">—</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY='lifeos_dashboard_v1';
+function formatDateISO(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+const defaultState={
+  profile:{name:'LifeOS',role:'Personal Dashboard',avatar:'L',media:'',mediaType:''},
+  study:[{id:1,subject:'Math & Logic',hours:2.5},{id:2,subject:'AI Fundamentals',hours:1.5}],
+  finance:[{id:1,desc:'Monthly Allowance',amount:1200,type:'income'},{id:2,desc:'Food & Transport',amount:320,type:'expense'}],
+  skills:[{id:1,name:'HTML & CSS',level:45},{id:2,name:'JavaScript',level:30},{id:3,name:'AI Basics',level:20}],
+  tasks:[{id:1,title:'Explore the AI Lab tab',category:'daily',due:formatDateISO(new Date()),done:false},{id:2,title:'Backup dashboard via Export',category:'life',due:'',done:false}]
+};
+let state=loadState(),currentChart='finance',taskFilter='all',tempProfileMedia='',tempProfileMediaType='';
+let calYear=new Date().getFullYear(),calMonth=new Date().getMonth(),selectedCalDate='';
+let neuron={w:0.1,b:0.0,steps:0};
+
+function loadState(){
+  try{
+    const r=localStorage.getItem(STORAGE_KEY);
+    if(!r)return JSON.parse(JSON.stringify(defaultState));
+    const p=JSON.parse(r);
+    return{profile:p.profile||defaultState.profile,study:Array.isArray(p.study)?p.study:[],finance:Array.isArray(p.finance)?p.finance:[],skills:Array.isArray(p.skills)?p.skills:[],tasks:Array.isArray(p.tasks)?p.tasks:[]};
+  }catch(e){return JSON.parse(JSON.stringify(defaultState));}
+}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){showToast('Storage full! Try a smaller image/video.');}}
+function showToast(m){const t=document.getElementById('toast');document.getElementById('toast-text').textContent=m;t.classList.remove('hidden');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.add('hidden'),2400);}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+
+function switchTab(tab){
+  ['overview','study','finance','skills','tasks','ailab'].forEach(t=>{
+    const v=document.getElementById('view-'+t),b=document.getElementById('nav-'+t);
+    if(t===tab){v.classList.remove('hidden');v.classList.add('flex');b.className='nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-limeAccent/10 text-limeAccent border border-limeAccent/30 shrink-0';}
+    else{v.classList.add('hidden');v.classList.remove('flex');b.className='nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-textMuted hover:text-white hover:bg-bgCard border border-transparent shrink-0';}
+  });
+  renderAll();
+}
+
+function renderProfile(){
+  const p=state.profile;
+  document.getElementById('profile-name').textContent=p.name||'LifeOS';
+  document.getElementById('profile-role').textContent=p.role||'Personal Dashboard';
+  const a=document.getElementById('profile-avatar');
+  if(p.media&&p.mediaType==='video')a.innerHTML=`<video src="${p.media}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
+  else if(p.media&&p.mediaType==='image')a.innerHTML=`<img src="${p.media}" class="w-full h-full object-cover">`;
+  else a.textContent=(p.avatar||'L').toUpperCase();
+}
+function openProfileModal(){
+  document.getElementById('input-profile-name').value=state.profile.name||'';
+  document.getElementById('input-profile-role').value=state.profile.role||'';
+  document.getElementById('input-profile-avatar').value=state.profile.avatar||'L';
+  tempProfileMedia=state.profile.media||'';tempProfileMediaType=state.profile.mediaType||'';
+  updateMediaPreview();
+  const m=document.getElementById('profile-modal');m.classList.remove('hidden');m.classList.add('flex');
+}
+function closeProfileModal(){const m=document.getElementById('profile-modal');m.classList.add('hidden');m.classList.remove('flex');}
+function handleProfileMediaUpload(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=ev=>{tempProfileMedia=ev.target.result;tempProfileMediaType=f.type.startsWith('video/')?'video':'image';updateMediaPreview();};r.readAsDataURL(f);
+}
+function clearProfileMedia(){tempProfileMedia='';tempProfileMediaType='';document.getElementById('input-profile-media').value='';updateMediaPreview();}
+function updateMediaPreview(){
+  const b=document.getElementById('profile-media-preview');
+  if(tempProfileMedia&&tempProfileMediaType==='video')b.innerHTML=`<video src="${tempProfileMedia}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
+  else if(tempProfileMedia&&tempProfileMediaType==='image')b.innerHTML=`<img src="${tempProfileMedia}" class="w-full h-full object-cover">`;
+  else b.textContent='None';
+}
+function saveProfile(e){
+  e.preventDefault();
+  state.profile={name:document.getElementById('input-profile-name').value.trim(),role:document.getElementById('input-profile-role').value.trim(),avatar:document.getElementById('input-profile-avatar').value.trim().toUpperCase()||'L',media:tempProfileMedia,mediaType:tempProfileMediaType};
+  saveState();renderProfile();closeProfileModal();showToast('Profile saved!');
+}
+
+function addStudyEntry(e){e.preventDefault();const s=document.getElementById('study-subject').value.trim(),h=parseFloat(document.getElementById('study-hours').value);if(!s||isNaN(h))return;state.study.unshift({id:Date.now(),subject:s,hours:h});document.getElementById('study-subject').value='';document.getElementById('study-hours').value='';saveState();renderAll();showToast('Study session added!');}
+function deleteStudyEntry(id){state.study=state.study.filter(s=>s.id!==id);saveState();renderAll();}
+function renderStudy(){
+  const l=document.getElementById('study-list');
+  l.innerHTML=state.study.length?state.study.map(s=>`<div class="bg-bgCard border border-borderSubtle rounded-xl px-4 py-3 flex items-center justify-between"><div><p class="text-sm font-semibold text-white">${escapeHtml(s.subject)}</p><p class="text-xs text-limeAccent">${s.hours} hours</p></div><button type="button" onclick="deleteStudyEntry(${s.id})" class="text-xs text-textMuted hover:text-red-400">Delete</button></div>`).join(''):'<p class="text-sm text-textMuted">No study sessions yet.</p>';
+}
+
+function addFinanceEntry(e){e.preventDefault();const d=document.getElementById('finance-desc').value.trim(),a=parseFloat(document.getElementById('finance-amount').value),t=document.getElementById('finance-type').value;if(!d||isNaN(a))return;state.finance.unshift({id:Date.now(),desc:d,amount:a,type:t});document.getElementById('finance-desc').value='';document.getElementById('finance-amount').value='';saveState();renderAll();showToast('Finance entry added!');}
+function deleteFinanceEntry(id){state.finance=state.finance.filter(f=>f.id!==id);saveState();renderAll();}
+function renderFinance(){
+  const l=document.getElementById('finance-list');
+  l.innerHTML=state.finance.length?state.finance.map(f=>`<div class="bg-bgCard border border-borderSubtle rounded-xl px-4 py-3 flex items-center justify-between"><div><p class="text-sm font-semibold text-white">${escapeHtml(f.desc)}</p><p class="text-xs ${f.type==='income'?'text-limeAccent':'text-red-400'}">${f.type==='income'?'+':'-'} RM ${Number(f.amount).toFixed(2)}</p></div><button type="button" onclick="deleteFinanceEntry(${f.id})" class="text-xs text-textMuted hover:text-red-400">Delete</button></div>`).join(''):'<p class="text-sm text-textMuted">No finance entries yet.</p>';
+}
+
+function addSkillEntry(e){e.preventDefault();const n=document.getElementById('skill-name').value.trim(),v=Math.min(100,Math.max(1,parseInt(document.getElementById('skill-level').value,10)));if(!n||isNaN(v))return;state.skills.push({id:Date.now(),name:n,level:v});document.getElementById('skill-name').value='';document.getElementById('skill-level').value='';saveState();renderAll();showToast('Skill added!');}
+function levelUpSkill(id){const s=state.skills.find(x=>x.id===id);if(!s)return;s.level=Math.min(100,s.level+5);saveState();renderAll();showToast(`${s.name} leveled up to ${s.level}%!`);}
+function deleteSkillEntry(id){state.skills=state.skills.filter(s=>s.id!==id);saveState();renderAll();}
+function renderSkills(){
+  const l=document.getElementById('skills-list'),o=document.getElementById('overview-skills-list');
+  if(!state.skills.length){l.innerHTML='<p class="text-sm text-textMuted">No skills yet.</p>';o.innerHTML='<p class="text-xs text-textMuted">Add skills in the Skills tab.</p>';return;}
+  l.innerHTML=state.skills.map(s=>`<div class="bg-bgCard border border-borderSubtle rounded-xl p-4 flex flex-col gap-3"><div class="flex items-center justify-between"><span class="text-sm font-semibold text-white">${escapeHtml(s.name)}</span><span class="text-xs font-bold text-limeAccent">${s.level}%</span></div><div class="w-full h-2 rounded-full bg-bgPanel overflow-hidden"><div class="h-full bg-limeAccent rounded-full" style="width:${s.level}%"></div></div><div class="flex items-center justify-between"><button type="button" onclick="levelUpSkill(${s.id})" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-limeAccent/15 text-limeAccent hover:bg-limeAccent hover:text-black">+5% Level Up</button><button type="button" onclick="deleteSkillEntry(${s.id})" class="text-xs text-textMuted hover:text-red-400">Delete</button></div></div>`).join('');
+  o.innerHTML=state.skills.slice(0,5).map(s=>`<div class="flex flex-col gap-1.5"><div class="flex items-center justify-between text-xs"><span class="text-white font-medium truncate">${escapeHtml(s.name)}</span><span class="text-limeAccent font-semibold">${s.level}%</span></div><div class="w-full h-1.5 rounded-full bg-bgPanel overflow-hidden"><div class="h-full bg-limeAccent rounded-full" style="width:${s.level}%"></div></div></div>`).join('');
+}
+
+function changeCalendarMonth(delta){calMonth+=delta;if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}renderCalendar();}
+function goToCalendarToday(){const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();selectedCalDate=formatDateISO(n);renderCalendar();renderTasks();}
+function selectCalendarDate(d){selectedCalDate=selectedCalDate===d?'':d;renderCalendar();renderTasks();}
+function renderCalendar(){
+  const lbl=document.getElementById('calendar-month-label'),g=document.getElementById('calendar-grid'),sum=document.getElementById('calendar-alert-summary'),cb=document.getElementById('clear-date-filter-btn');
+  if(!lbl||!g)return;
+  const mn=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  lbl.textContent=`${mn[calMonth]} ${calYear}`;
+  const today=formatDateISO(new Date()),first=new Date(calYear,calMonth,1).getDay(),dim=new Date(calYear,calMonth+1,0).getDate();
+  const ov=state.tasks.filter(t=>!t.done&&t.due&&t.due<today).length,dt=state.tasks.filter(t=>!t.done&&t.due===today).length;
+  if(selectedCalDate){sum.textContent=`Showing tasks due on ${selectedCalDate}`;cb.classList.remove('hidden');}
+  else if(ov>0||dt>0){sum.innerHTML=`<span class="text-red-400 font-semibold">${ov} overdue</span> • <span class="text-limeAccent font-semibold">${dt} due today</span>`;cb.classList.add('hidden');}
+  else{sum.textContent='All caught up! Click any date to filter tasks.';cb.classList.add('hidden');}
+  let h='';for(let i=0;i<first;i++)h+='<div class="h-10"></div>';
+  for(let d=1;d<=dim;d++){
+    const ds=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const tasks=state.tasks.filter(t=>t.due===ds&&!t.done),hasOv=tasks.length>0&&ds<today,isT=ds===today,isS=ds===selectedCalDate;
+    let c='h-10 rounded-lg flex flex-col items-center justify-center text-xs font-medium border ';
+    c+=isS?'bg-limeAccent text-black border-limeAccent font-bold':isT?'bg-limeAccent/15 text-limeAccent border-limeAccent/50 font-bold':'bg-bgPanel text-gray-200 border-borderSubtle hover:border-limeAccent/40';
+    const dot=tasks.length?`<span class="w-1.5 h-1.5 rounded-full ${hasOv?'bg-red-400':isS?'bg-black':'bg-limeAccent'} mt-0.5"></span>`:'';
+    h+=`<button type="button" onclick="selectCalendarDate('${ds}')" class="${c}"><span>${d}</span>${dot}</button>`;
+  }
+  g.innerHTML=h;
+}
+function setTaskFilter(f){
+  taskFilter=f;
+  ['all','assignment','daily','life'].forEach(x=>{document.getElementById('filter-'+x).className=x===f?'task-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-limeAccent text-black':'task-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-bgCard border border-borderSubtle text-textMuted hover:text-white';});
+  renderTasks();
+}
+function addTaskEntry(e){
+  e.preventDefault();
+  const te=document.getElementById('task-title'),ce=document.getElementById('task-category'),de=document.getElementById('task-due'),t=te.value.trim();
+  if(!t)return;
+  state.tasks.unshift({id:Date.now(),title:t,category:ce.value,due:de.value||'',done:false});
+  te.value='';de.value='';saveState();renderAll();showToast('Task added!');
+}
+function toggleTask(id){const t=state.tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;saveState();renderAll();}
+function deleteTask(id){state.tasks=state.tasks.filter(t=>t.id!==id);saveState();renderAll();}
+function renderTasks(){
+  renderCalendar();
+  const l=document.getElementById('tasks-list'),today=formatDateISO(new Date());
+  let f=taskFilter==='all'?state.tasks:state.tasks.filter(t=>t.category===taskFilter);
+  if(selectedCalDate)f=f.filter(t=>t.due===selectedCalDate);
+  if(!f.length){l.innerHTML='<p class="text-sm text-textMuted">No tasks match this filter yet.</p>';return;}
+  l.innerHTML=f.map(t=>{
+    let b='';if(!t.done&&t.due){b=t.due<today?`<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">Overdue • ${t.due}</span>`:t.due===today?`<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-limeAccent/20 text-limeAccent">Due Today</span>`:`<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-bgPanel text-textMuted border border-borderSubtle">Due ${t.due}</span>`;}
+    return`<div class="bg-bgCard border border-borderSubtle rounded-xl px-4 py-3 flex items-center justify-between gap-3"><button type="button" onclick="toggleTask(${t.id})" class="flex items-center gap-3 text-left flex-1 min-w-0"><span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${t.done?'bg-limeAccent border-limeAccent text-black font-bold':'border-borderSubtle'}">${t.done?'✓':''}</span><div class="min-w-0"><p class="text-sm font-medium truncate ${t.done?'line-through text-textMuted':'text-white'}">${escapeHtml(t.title)}</p><div class="flex flex-wrap items-center gap-2 mt-1"><span class="text-[10px] uppercase tracking-wider text-limeAccent">${escapeHtml(t.category)}</span>${b}</div></div></button><button type="button" onclick="deleteTask(${t.id})" class="text-xs text-textMuted hover:text-red-400 shrink-0">Delete</button></div>`;
+  }).join('');
+}
+
+function setChartCategory(c){
+  currentChart=c;
+  ['finance','study','skills'].forEach(x=>{document.getElementById('chart-btn-'+x).className=x===c?'chart-tab px-3 py-1 rounded-lg text-xs font-semibold bg-limeAccent text-black':'chart-tab px-3 py-1 rounded-lg text-xs font-medium text-textMuted hover:text-white';});
+  renderChart();
+}
+function renderChart(){
+  const ti=document.getElementById('chart-title'),co=document.getElementById('bar-chart-container');let items=[];
+  if(currentChart==='finance'){ti.textContent='Finance Overview (RM)';const inc=state.finance.filter(f=>f.type==='income').reduce((a,b)=>a+Number(b.amount),0),exp=state.finance.filter(f=>f.type==='expense').reduce((a,b)=>a+Number(b.amount),0);items=[{label:'Income',value:inc},{label:'Expense',value:exp},{label:'Balance',value:Math.max(0,inc-exp)}];}
+  else if(currentChart==='study'){ti.textContent='Study Hours by Subject';items=state.study.slice(0,6).map(s=>({label:s.subject.slice(0,8),value:Number(s.hours)}));}
+  else{ti.textContent='Skills Level (%)';items=state.skills.slice(0,6).map(s=>({label:s.name.slice(0,8),value:Number(s.level)}));}
+  if(!items.length){co.innerHTML='<p class="text-xs text-textMuted m-auto">No data yet.</p>';return;}
+  const max=Math.max(...items.map(i=>i.value),1);
+  co.innerHTML=items.map((it,i)=>`<div class="flex-1 flex flex-col items-center justify-end h-full gap-2"><span class="text-[11px] font-semibold text-white">${it.value}</span><div class="w-full max-w-[60px] rounded-t-xl bg-limeAccent bar-animate" style="height:${Math.max(8,Math.round(it.value/max*100))}%;animation-delay:${i*.06}s"></div><span class="text-[10px] text-textMuted truncate max-w-[64px]">${escapeHtml(it.label)}</span></div>`).join('');
+}
+function renderHeatmap(){
+  const c=document.getElementById('heatmap-container'),cols=['bg-[#1a1d19] border border-borderSubtle','bg-[#466316]','bg-[#7acc00]','bg-limeAccent'];let h='';
+  for(let r=0;r<4;r++){h+='<div class="flex gap-1.5">';for(let k=0;k<14;k++)h+=`<span class="w-4 h-4 rounded-sm ${cols[(r*14+k+state.study.length+state.tasks.filter(t=>t.done).length)%4]} shrink-0"></span>`;h+='</div>';}
+  c.innerHTML=h;
+}
+function renderOverview(){
+  const ts=state.study.reduce((s,x)=>s+Number(x.hours),0),inc=state.finance.filter(f=>f.type==='income').reduce((a,b)=>a+Number(b.amount),0),exp=state.finance.filter(f=>f.type==='expense').reduce((a,b)=>a+Number(b.amount),0),bal=inc-exp;
+  const avg=state.skills.length?Math.round(state.skills.reduce((a,b)=>a+Number(b.level),0)/state.skills.length):0;
+  const done=state.tasks.filter(t=>t.done).length,tot=state.tasks.length,pct=tot?Math.round(done/tot*100):0;
+  document.getElementById('kpi-study-hours').textContent=`${ts}h`;
+  document.getElementById('kpi-balance').textContent=`RM ${bal.toFixed(0)}`;
+  document.getElementById('kpi-skills-avg').textContent=`${avg}%`;
+  document.getElementById('kpi-tasks-done').textContent=`${done}/${tot}`;
+  document.getElementById('kpi-tasks-pct').textContent=`${pct}%`;
+  document.getElementById('insight-text').textContent=`You've logged ${ts}h of study, completed ${done}/${tot} tasks (${pct}%), and hold a net balance of RM ${bal.toFixed(2)}.`;
+  renderChart();renderHeatmap();
+}
+
+function updateNeuronUI(l){document.getElementById('ai-steps').textContent=neuron.steps;document.getElementById('ai-weight').textContent=neuron.w.toFixed(2);document.getElementById('ai-bias').textContent=neuron.b.toFixed(2);if(l!==undefined)document.getElementById('ai-loss').textContent=l;}
+function trainNeuron(it){
+  const xs=[1,2,3,4],ys=[3,5,7,9],lr=0.05;let loss=0;
+  for(let i=0;i<it;i++){let dw=0,db=0;loss=0;for(let j=0;j<xs.length;j++){const e=(neuron.w*xs[j]+neuron.b)-ys[j];loss+=e*e;dw+=(2/xs.length)*e*xs[j];db+=(2/xs.length)*e;}loss/=xs.length;neuron.w-=lr*dw;neuron.b-=lr*db;neuron.steps++;}
+  updateNeuronUI(loss.toFixed(4));
+}
+function resetNeuron(){neuron={w:0.1,b:0.0,steps:0};updateNeuronUI('—');}
+
+function exportData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='lifeos-backup.json';a.click();showToast('Backup exported!');}
+function importData(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result);state={profile:p.profile||defaultState.profile,study:Array.isArray(p.study)?p.study:[],finance:Array.isArray(p.finance)?p.finance:[],skills:Array.isArray(p.skills)?p.skills:[],tasks:Array.isArray(p.tasks)?p.tasks:[]};saveState();renderAll();showToast('Backup imported!');}catch(err){showToast('Invalid JSON file.');}};r.readAsText(f);
+}
+
+function renderAll(){renderProfile();renderOverview();renderStudy();renderFinance();renderSkills();renderTasks();}
+renderAll();updateNeuronUI('—');
+</script>
 </body>
 </html>
